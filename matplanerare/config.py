@@ -26,6 +26,7 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = _database_url()
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    AUTO_MIGRATE = _bool("AUTO_MIGRATE", True)
 
     # Sessionscookie (signerad) – håller den anonyma användarens id i ett år
     PERMANENT_SESSION_LIFETIME = 60 * 60 * 24 * 365

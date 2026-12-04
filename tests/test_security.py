@@ -68,18 +68,19 @@ def test_csrf_required_when_enabled():
         assert c.post("/api/plans", json={"name": "x"}, headers={"X-CSRFToken": token}).status_code == 201
 
 
-def test_secret_key_required_in_production(monkeypatch):
+def test_secret_key_generated_and_shared_without_env(monkeypatch, tmp_path):
     class Prod(TestConfig):
         TESTING = False
         SECRET_KEY = None
 
+    Prod.SQLALCHEMY_DATABASE_URI = "sqlite://"
+    Prod.AUTO_MIGRATE = False
     monkeypatch.delenv("FLASK_DEBUG", raising=False)
-    try:
-        create_app(Prod)
-    except RuntimeError as exc:
-        assert "SECRET_KEY" in str(exc)
-    else:
-        raise AssertionError("create_app borde vägra starta utan SECRET_KEY")
+    first = create_app(Prod, instance_path=str(tmp_path))
+    second = create_app(Prod, instance_path=str(tmp_path))
+    # Ingen hårdkodad nyckel – en slumpad nyckel sparas och delas mellan workers
+    assert first.config["SECRET_KEY"] and len(first.config["SECRET_KEY"]) == 64
+    assert first.config["SECRET_KEY"] == second.config["SECRET_KEY"]
 
 
 def test_security_headers(client):

@@ -1,10 +1,12 @@
+# Render Blueprint. Gratisplanen används som standard; databasmigreringar körs
+# automatiskt när appen startar. För data som överlever omstarter: skapa en
+# Postgres-databas i Render och sätt DATABASE_URL (se README).
 services:
   - type: web
     name: matplanerare
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
-    preDeployCommand: flask --app wsgi db upgrade
     startCommand: gunicorn wsgi:app --worker-class gthread --workers 2 --threads 4 --timeout 120
     healthCheckPath: /healthz
     envVars:
@@ -13,14 +15,8 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: matplanerare-db
-          property: connectionString
+        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: ANTHROPIC_MODEL
         value: claude-opus-5-5
-
-databases:
-  - name: matplanerare-db
-    plan: basic-256mb

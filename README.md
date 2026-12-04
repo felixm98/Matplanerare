@@ -84,9 +84,13 @@ Butiker utan livepriser (ICA, Coop, Lidl, City Gross) använder `data/catalog.js
 
 ## Driftsättning (Render)
 
-`render.yaml` skapar webbtjänsten och en Postgres-databas, genererar `SECRET_KEY` och kör `flask db upgrade` före varje deploy. Det enda du behöver sätta manuellt är `ANTHROPIC_API_KEY` i Render-panelen.
+Varje push till `main` driftsätts automatiskt om tjänsten är kopplad till repot. `render.yaml` använder gratisplanen. Databasmigreringar körs automatiskt när appen startar, så inget separat release-steg behövs.
 
-Gamla anonyma sessioner rensas med `flask --app wsgi cleanup --days 365`, som kan köras som ett schemalagt jobb.
+- `ANTHROPIC_API_KEY`: sätt den i Render-panelen för att slå på AI-läget.
+- `SECRET_KEY`: genereras av Blueprinten. Saknas den, skapar appen en egen nyckel och sparar den på disken.
+- `DATABASE_URL`: utan den används SQLite på tjänstens disk, och gratisplanens disk töms vid varje omstart och deploy. Skapa en Postgres-databas i Render och sätt `DATABASE_URL` om listorna ska sparas.
+
+Gamla anonyma sessioner rensas med `flask --app wsgi cleanup --days 365`.
 
 ## Säkerhet
 

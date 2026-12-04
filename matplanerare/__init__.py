@@ -17,9 +17,9 @@ from werkzeug.exceptions import HTTPException
 from .config import Config
 
 
-def create_app(config_object: type[Config] | None = None) -> Flask:
+def create_app(config_object: type[Config] | None = None, instance_path: str | None = None) -> Flask:
     load_dotenv()
-    app = Flask(__name__)
+    app = Flask(__name__, instance_path=instance_path)
     app.config.from_object(config_object or Config)
     app.permanent_session_lifetime = timedelta(seconds=app.config["PERMANENT_SESSION_LIFETIME"])
 
@@ -36,7 +36,10 @@ def create_app(config_object: type[Config] | None = None) -> Flask:
             app.config["SECRET_KEY"] = secrets.token_hex(32)
             app.logger.warning("SECRET_KEY saknas – använder en tillfällig nyckel (sessioner överlever inte omstart).")
         else:
-            raise RuntimeError("SECRET_KEY måste sättas som miljövariabel i produktion.")
+            app.config["SECRET_KEY"] = _persistent_secret(app)
+            app.logger.warning(
+                "SECRET_KEY saknas – använder en nyckel sparad i instance-mappen. Sätt SECRET_KEY i miljön."
+            )
 
     from . import (
         models,  # noqa: F401 – registrera modeller
@@ -49,6 +52,9 @@ def create_app(config_object: type[Config] | None = None) -> Flask:
     csrf.init_app(app)
     limiter.init_app(app)
     security.init_app(app)
+
+    if not app.testing and app.config.get("AUTO_MIGRATE", True):
+        _auto_migrate(app)
 
     from .blueprints.api import bp as api_bp
     from .blueprints.pages import bp as pages_bp
@@ -126,3 +132,42 @@ def _register_cli(app: Flask) -> None:
         db.session.execute(db.delete(GenerationJob).where(GenerationJob.created_at < utcnow() - timedelta(days=7)))
         db.session.commit()
         click.echo(f"Tog bort {len(stale)} sessioner och {removed} listor/planer.")
+
+
+def _locked(app: Flask, name: str):
+    """Fil-lås i instance-mappen så att bara en gunicorn-worker åt gången gör jobbet."""
+    import fcntl
+    from contextlib import contextmanager
+
+    @contextmanager
+    def lock():
+        Path(app.instance_path).mkdir(parents=True, exist_ok=True)
+        with open(Path(app.instance_path) / f"{name}.lock", "w") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+
+    return lock()
+
+
+def _persistent_secret(app: Flask) -> str:
+    """Nyckel som delas av alla workers och överlever omstart (men inte ny disk)."""
+    path = Path(app.instance_path) / "secret_key"
+    with _locked(app, "secret"):
+        if not path.exists():
+            path.write_text(secrets.token_hex(32))
+            path.chmod(0o600)
+        return path.read_text().strip()
+
+
+def _auto_migrate(app: Flask) -> None:
+    """Kör databasmigreringar vid start, så att appen fungerar även utan separat release-steg."""
+    from flask_migrate import upgrade
+
+    try:
+        with _locked(app, "migrate"), app.app_context():
+            upgrade()
+    except Exception:  # noqa: BLE001 – appen ska hellre starta och visa fel än krascha i en loop
+        app.logger.exception("Databasmigrering misslyckades")
