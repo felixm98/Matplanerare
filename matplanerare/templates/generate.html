@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="btn-group w-100" role="group">
+                                    <div class="btn-group w-100" role="group" aria-label="Snabbval för antal dagar">
                                         <button type="button" class="btn btn-outline-secondary" onclick="setDays(3)">3 dagar</button>
                                         <button type="button" class="btn btn-outline-secondary active" onclick="setDays(7)">1 vecka</button>
                                         <button type="button" class="btn btn-outline-secondary" onclick="setDays(14)">2 veckor</button>
@@ -70,9 +70,9 @@
                                     <i class="bi bi-people me-2"></i>Antal personer i hushållet
                                 </label>
                                 <div class="input-group">
-                                    <button type="button" class="btn btn-outline-secondary" onclick="changeHouseholdSize(-1)">-</button>
-                                    <input type="number" class="form-control text-center" name="household_size" value="1" min="1" max="10">
-                                    <button type="button" class="btn btn-outline-secondary" onclick="changeHouseholdSize(1)">+</button>
+                                    <button type="button" class="btn btn-outline-secondary" onclick="changeHouseholdSize(-1)" aria-label="Färre personer">-</button>
+                                    <input type="number" class="form-control text-center" name="household_size" value="1" min="1" max="10" aria-label="Antal personer i hushållet">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="changeHouseholdSize(1)" aria-label="Fler personer">+</button>
                                 </div>
                                 <small class="text-muted">Kvantiteter skalas automatiskt</small>
                             </div>
@@ -188,9 +188,11 @@
                         </div>
 
                         <button type="submit" class="btn btn-warning btn-lg w-100" {% if not plans %}disabled{% endif %}>
-                            <span class="loading-spinner spinner-border spinner-border-sm me-2" role="status"></span>
+                            <span class="loading-spinner spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
                             <i class="bi bi-magic me-2"></i>Generera inköpslista
                         </button>
+                        <div id="generateStatus" class="text-muted small mt-2 text-center" role="status" aria-live="polite"></div>
+                        <div id="generateError" class="alert alert-danger mt-3 d-none" role="alert"></div>
                     </form>
                 </div>
             </div>
@@ -204,6 +206,7 @@
                     </div>
                     <div class="card-body">
                         <p id="resultSummary"></p>
+                        <div id="resultWarnings" class="alert alert-warning d-none" role="alert"></div>
                         
                         <!-- Näringsuppfyllnad -->
                         <div id="nutritionCoverage" class="mb-4">
@@ -331,6 +334,12 @@ document.getElementById('generateForm').addEventListener('submit', async (e) => 
         return;
     }
     
+    const statusEl = document.getElementById('generateStatus');
+    const errorEl = document.getElementById('generateError');
+    statusEl.textContent = data.use_ai_recipes ? 'Skapar recept och inköpslista...' : 'Genererar inköpslista...';
+    errorEl.classList.add('d-none');
+    errorEl.textContent = '';
+    
     try {
         const response = await fetch('/api/generate-list', {
             method: 'POST',
@@ -338,79 +347,109 @@ document.getElementById('generateForm').addEventListener('submit', async (e) => 
             body: JSON.stringify(data)
         });
         
-        if (response.ok) {
-            const result = await response.json();
-            const householdSize = data.household_size;
-            const costPerPerson = householdSize > 1 ? ((result.total_cost || 0) / householdSize).toFixed(2) : null;
-            
-            let summaryHtml = `
-                <strong>${result.name}</strong><br>
-                ${result.items?.length || 0} produkter · 
-                Totalt ca <strong>${(result.total_cost || 0).toFixed(2)} kr</strong>
-            `;
-            
-            if (costPerPerson) {
-                summaryHtml += `<br><small class="text-muted">Ca ${costPerPerson} kr per person</small>`;
-            }
-            
-            document.getElementById('resultSummary').innerHTML = summaryHtml;
-            
-            // Visa näringsuppfyllnad
-            if (result.nutrition_coverage) {
-                const cov = result.nutrition_coverage;
-                document.getElementById('caloriesCoverage').textContent = cov.calories + '%';
-                document.getElementById('proteinCoverage').textContent = cov.protein + '%';
-                document.getElementById('carbsCoverage').textContent = cov.carbs + '%';
-                document.getElementById('fatCoverage').textContent = cov.fat + '%';
-                
-                document.getElementById('caloriesBar').style.width = Math.min(100, cov.calories) + '%';
-                document.getElementById('proteinBar').style.width = Math.min(100, cov.protein) + '%';
-                document.getElementById('carbsBar').style.width = Math.min(100, cov.carbs) + '%';
-                document.getElementById('fatBar').style.width = Math.min(100, cov.fat) + '%';
-                
-                // Färgsätt baserat på uppfyllnad
-                ['calories', 'protein', 'carbs', 'fat'].forEach(nutrient => {
-                    const bar = document.getElementById(nutrient + 'Bar');
-                    const val = cov[nutrient];
-                    if (val >= 90) bar.className = 'progress-bar bg-success';
-                    else if (val >= 70) bar.className = 'progress-bar bg-warning';
-                    else bar.className = 'progress-bar bg-danger';
-                });
-            }
-            
-            // Visa detaljer om totaler vs mål
-            if (result.nutrition_totals && result.nutrition_targets) {
-                const totals = result.nutrition_totals;
-                const targets = result.nutrition_targets;
-                document.getElementById('nutritionDetails').innerHTML = `
-                    Totalt: ${totals.calories} / ${targets.calories} kcal · 
-                    ${totals.protein} / ${targets.protein}g protein · 
-                    ${totals.carbs} / ${targets.carbs}g kolhydrater
-                `;
-            }
-            
-            // Visa budget-varning om över budget
-            const budgetWarning = document.getElementById('budgetWarning');
-            if (data.budget && result.total_cost > data.budget) {
-                document.getElementById('budgetWarningText').textContent = 
-                    `Totalkostnaden (${result.total_cost.toFixed(2)} kr) överstiger din budget (${data.budget} kr). Du kan byta ut produkter manuellt för att sänka kostnaden.`;
-                budgetWarning.classList.remove('d-none');
-            } else {
-                budgetWarning.classList.add('d-none');
-            }
-            
-            document.getElementById('generatedResult').style.display = 'block';
-            document.getElementById('generatedResult').scrollIntoView({ behavior: 'smooth' });
-        } else {
-            const error = await response.json();
-            alert('Ett fel uppstod: ' + (error.error || 'Okänt fel'));
+        if (!response.ok) {
+            throw new Error(await readErrorMessage(response, 'Okänt fel'));
         }
+        
+        let result = await response.json();
+        
+        // 202 = bakgrundsjobb, polla tills det är klart
+        if (response.status === 202 && result && result.job_id) {
+            statusEl.textContent = result.progress || 'Jobbet har startats, vänta...';
+            result = await waitForJob(result.job_id, (progressText) => {
+                statusEl.textContent = progressText;
+            });
+        }
+        
+        if (!result) {
+            throw new Error('Inget resultat returnerades.');
+        }
+        
+        renderGenerateResult(result, data);
     } catch (error) {
-        alert('Ett fel uppstod: ' + error.message);
+        errorEl.innerHTML = `<i class="bi bi-exclamation-octagon me-2"></i>Ett fel uppstod: ${escapeHtml(error.message || 'Okänt fel')}`;
+        errorEl.classList.remove('d-none');
     } finally {
+        statusEl.textContent = '';
         form.classList.remove('loading');
         button.disabled = false;
     }
 });
+
+function renderGenerateResult(result, data) {
+    const householdSize = data.household_size;
+    const totalCost = Number(result.total_cost) || 0;
+    const costPerPerson = householdSize > 1 ? (totalCost / householdSize).toFixed(2) : null;
+    
+    let summaryHtml = `
+        <strong>${escapeHtml(result.name)}</strong>
+        ${result.ai_generated ? '<span class="badge bg-info ms-1"><i class="bi bi-robot me-1"></i>AI-recept</span>' : ''}<br>
+        ${Number(result.items?.length) || 0} produkter · 
+        Totalt ca <strong>${escapeHtml(totalCost.toFixed(2))} kr</strong>
+    `;
+    
+    if (costPerPerson) {
+        summaryHtml += `<br><small class="text-muted">Ca ${escapeHtml(costPerPerson)} kr per person</small>`;
+    }
+    
+    document.getElementById('resultSummary').innerHTML = summaryHtml;
+    
+    // Varningar från generatorn
+    const warningsEl = document.getElementById('resultWarnings');
+    const warnings = Array.isArray(result.warnings) ? result.warnings.filter(Boolean) : [];
+    if (warnings.length > 0) {
+        warningsEl.innerHTML = `
+            <i class="bi bi-exclamation-triangle me-2"></i><strong>Observera:</strong>
+            <ul class="mb-0 mt-1">
+                ${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}
+            </ul>
+        `;
+        warningsEl.classList.remove('d-none');
+    } else {
+        warningsEl.innerHTML = '';
+        warningsEl.classList.add('d-none');
+    }
+    
+    // Visa näringsuppfyllnad
+    if (result.nutrition_coverage) {
+        const cov = result.nutrition_coverage;
+        ['calories', 'protein', 'carbs', 'fat'].forEach(nutrient => {
+            const val = Number(cov[nutrient]) || 0;
+            document.getElementById(nutrient + 'Coverage').textContent = val + '%';
+            const bar = document.getElementById(nutrient + 'Bar');
+            bar.style.width = Math.min(100, val) + '%';
+            // Färgsätt baserat på uppfyllnad
+            if (val >= 90) bar.className = 'progress-bar bg-success';
+            else if (val >= 70) bar.className = 'progress-bar bg-warning';
+            else bar.className = 'progress-bar bg-danger';
+        });
+    }
+    
+    // Visa detaljer om totaler vs mål
+    if (result.nutrition_totals && result.nutrition_targets) {
+        const totals = result.nutrition_totals;
+        const targets = result.nutrition_targets;
+        document.getElementById('nutritionDetails').innerHTML = `
+            Totalt: ${escapeHtml(totals.calories)} / ${escapeHtml(targets.calories)} kcal · 
+            ${escapeHtml(totals.protein)} / ${escapeHtml(targets.protein)}g protein · 
+            ${escapeHtml(totals.carbs)} / ${escapeHtml(targets.carbs)}g kolhydrater
+        `;
+    } else {
+        document.getElementById('nutritionDetails').innerHTML = '';
+    }
+    
+    // Visa budget-varning om över budget
+    const budgetWarning = document.getElementById('budgetWarning');
+    if (data.budget && totalCost > data.budget) {
+        document.getElementById('budgetWarningText').textContent = 
+            `Totalkostnaden (${totalCost.toFixed(2)} kr) överstiger din budget (${data.budget} kr). Du kan byta ut produkter manuellt för att sänka kostnaden.`;
+        budgetWarning.classList.remove('d-none');
+    } else {
+        budgetWarning.classList.add('d-none');
+    }
+    
+    document.getElementById('generatedResult').style.display = 'block';
+    document.getElementById('generatedResult').scrollIntoView({ behavior: 'smooth' });
+}
 </script>
 {% endblock %}

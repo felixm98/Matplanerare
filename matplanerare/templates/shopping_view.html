@@ -158,6 +158,34 @@
             background: #f9f9f9;
         }
         
+        .price-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        
+        .price-badge-live { background: #d1e7dd; color: #0a3622; }
+        .price-badge-estimated { background: #e2e3e5; color: #2b2f32; }
+        .price-badge-promo { background: #dc3545; color: #fff; }
+        
+        .product-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .product-name a:hover {
+            text-decoration: underline;
+        }
+        
+        .product-item:focus-visible {
+            outline: 3px solid #2e7d32;
+            outline-offset: 2px;
+        }
+        
         .product-image-container {
             min-width: 60px;
             display: flex;
@@ -433,13 +461,13 @@
 <body>
     <div class="header">
         <div class="header-top">
-            <a href="{{ url_for('shopping_list_page') }}" class="back-link">← Tillbaka</a>
+            <a href="{{ url_for('pages.shopping_list_page') }}" class="back-link">← Tillbaka</a>
             <h1>{{ shopping_list.name }}</h1>
             <div style="display: flex; gap: 8px; align-items: center;">
                 <button class="share-btn" onclick="openShareMenu()">
                     📤 Dela
                 </button>
-                <a href="{{ url_for('meal_plan_view', list_id=shopping_list.id) }}" 
+                <a href="{{ url_for('pages.meal_plan_view', list_id=shopping_list.id) }}" 
                    style="background: #f39c12; color: white; padding: 4px 10px; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">
                     🍽️ Måltider
                 </a>
@@ -453,7 +481,7 @@
         <div class="progress-bar">
             <div class="progress-fill" id="progressFill" style="width: 0%"></div>
         </div>
-        <div class="progress-text" id="progressText">0 av 0 produkter</div>
+        <div class="progress-text" id="progressText" aria-live="polite">0 av 0 produkter</div>
     </div>
     
     {% if categories %}
@@ -466,26 +494,56 @@
             </div>
             <div class="product-list">
                 {% for item_data in items %}
-                <div class="product-item" data-item-id="{{ item_data.item.id }}" data-price="{{ item_data.price or 0 }}" onclick="toggleItem(this)">
-                    <div class="checkbox-container">
+                {% set product = item_data.product %}
+                {# Hitta prisobjektet som används (för Live/Uppskattat-badge) #}
+                {% set ns = namespace(price_obj=item_data.price_obj or item_data.price_info or none) %}
+                {% if not ns.price_obj and product and product.prices %}
+                    {% for pr in product.prices %}
+                        {% if not ns.price_obj and pr.store == item_data.store and pr.price == item_data.price %}{% set ns.price_obj = pr %}{% endif %}
+                    {% endfor %}
+                {% endif %}
+                {% set source_url = product.source_url if product else none %}
+                <div class="product-item" data-item-id="{{ item_data.item.id }}" data-price="{{ item_data.price or 0 }}"
+                     role="checkbox" aria-checked="false" tabindex="0"
+                     aria-label="{{ product.name if product else 'Okänd produkt' }}"
+                     onclick="toggleItem(this)" onkeydown="handleItemKey(event, this)">
+                    <div class="checkbox-container" aria-hidden="true">
                         <span class="checkmark">✓</span>
                     </div>
                     <div class="product-image-container">
-                        {% if item_data.product and item_data.product.image_url %}
-                        <img src="{{ item_data.product.image_url }}" alt="{{ item_data.product.name }}" class="product-image" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'product-emoji\'>{{ item_data.emoji }}</span>';">
+                        {% if product and product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" loading="lazy"
+                             onerror="this.onerror=null; this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='';">
+                        <span class="product-emoji" style="display: none;" aria-hidden="true">{{ item_data.emoji }}</span>
                         {% else %}
-                        <span class="product-emoji">{{ item_data.emoji }}</span>
+                        <span class="product-emoji" aria-hidden="true">{{ item_data.emoji }}</span>
                         {% endif %}
                     </div>
                     <div class="product-info">
-                        <div class="product-name">{{ item_data.product.name if item_data.product else 'Okänd produkt' }}</div>
+                        <div class="product-name">
+                            {% if product and source_url and (source_url.startswith('http://') or source_url.startswith('https://')) %}
+                            <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">{{ product.name }}</a>
+                            {% else %}
+                            {{ product.name if product else 'Okänd produkt' }}
+                            {% endif %}
+                        </div>
                         <div class="product-details">
-                            {% if item_data.product %}
-                                {{ item_data.product.brand or '' }}
-                                {% if item_data.product.weight %}{{ item_data.product.weight }}{% endif %}
+                            {% if product %}
+                                {{ product.brand or '' }}
+                                {% if product.weight %}{{ product.weight }}{% endif %}
                             {% endif %}
                             {% if item_data.store and not shopping_list.store %}
-                            <br><span class="store-badge-small store-{{ item_data.store|lower|replace('ö','o') }}">{{ item_data.store }}</span>
+                            <br><span class="store-badge-small store-{{ item_data.store|lower|replace('ö','o')|replace(' ', '') }}">{{ item_data.store }}</span>
+                            {% endif %}
+                            {% if item_data.price %}
+                                {% if ns.price_obj and ns.price_obj.is_live %}
+                                <span class="price-badge price-badge-live" title="Livepris hämtat från butiken">Live</span>
+                                {% else %}
+                                <span class="price-badge price-badge-estimated" title="Uppskattat pris – inte hämtat live från butiken">Uppskattat</span>
+                                {% endif %}
+                                {% if ns.price_obj and (ns.price_obj.on_sale or ns.price_obj.promotion) %}
+                                <span class="price-badge price-badge-promo">{{ ns.price_obj.promotion or 'Erbjudande' }}</span>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>
@@ -519,7 +577,7 @@
     
     <script>
         // Spara checkade items i localStorage
-        const listId = {{ shopping_list.id }};
+        const listId = {{ shopping_list.id|int }};
         const storageKey = `shopping_list_${listId}_checked`;
         
         function getCheckedItems() {
@@ -537,14 +595,24 @@
             
             if (element.classList.contains('checked')) {
                 element.classList.remove('checked');
+                element.setAttribute('aria-checked', 'false');
                 checkedItems = checkedItems.filter(id => id !== itemId);
             } else {
                 element.classList.add('checked');
+                element.setAttribute('aria-checked', 'true');
                 checkedItems.push(itemId);
             }
             
             saveCheckedItems(checkedItems);
             updateProgress();
+        }
+        
+        function handleItemKey(event, element) {
+            if (event.target !== element) return;
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleItem(element);
+            }
         }
         
         function updateProgress() {
@@ -589,9 +657,10 @@
         document.addEventListener('DOMContentLoaded', () => {
             const checkedItems = getCheckedItems();
             checkedItems.forEach(itemId => {
-                const element = document.querySelector(`[data-item-id="${itemId}"]`);
+                const element = document.querySelector(`[data-item-id="${CSS.escape(String(itemId))}"]`);
                 if (element) {
                     element.classList.add('checked');
+                    element.setAttribute('aria-checked', 'true');
                 }
             });
             updateProgress();
@@ -603,30 +672,30 @@
     <div class="share-menu" id="shareMenu">
         <div class="share-menu-header">
             <h3>📤 Dela inköpslistan</h3>
-            <button class="close-share" onclick="closeShareMenu()">×</button>
+            <button class="close-share" onclick="closeShareMenu()" aria-label="Stäng">×</button>
         </div>
         <div class="share-options">
-            <a class="share-option" onclick="shareToMessenger()">
+            <a class="share-option" role="button" tabindex="0" onclick="shareToMessenger()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                 <div class="share-icon messenger">💬</div>
                 <span class="share-label">Messenger</span>
             </a>
-            <a class="share-option" onclick="shareToWhatsApp()">
+            <a class="share-option" role="button" tabindex="0" onclick="shareToWhatsApp()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                 <div class="share-icon whatsapp">📱</div>
                 <span class="share-label">WhatsApp</span>
             </a>
-            <a class="share-option" onclick="shareToSMS()">
+            <a class="share-option" role="button" tabindex="0" onclick="shareToSMS()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                 <div class="share-icon sms">💬</div>
                 <span class="share-label">SMS</span>
             </a>
-            <a class="share-option" onclick="shareToEmail()">
+            <a class="share-option" role="button" tabindex="0" onclick="shareToEmail()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                 <div class="share-icon email">✉️</div>
                 <span class="share-label">E-post</span>
             </a>
-            <a class="share-option" onclick="copyToClipboard()">
+            <a class="share-option" role="button" tabindex="0" onclick="copyToClipboard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                 <div class="share-icon copy">📋</div>
                 <span class="share-label">Kopiera</span>
             </a>
-            <a class="share-option" onclick="nativeShare()" id="nativeShareBtn" style="display: none;">
+            <a class="share-option" role="button" tabindex="0" onclick="nativeShare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" id="nativeShareBtn" style="display: none;">
                 <div class="share-icon native">📤</div>
                 <span class="share-label">Mer...</span>
             </a>
@@ -637,13 +706,13 @@
     <script>
         // Generera inköpslista som text
         function generateShareText() {
-            let text = "🛒 INKÖPSLISTA: {{ shopping_list.name }}\n";
+            let text = "🛒 INKÖPSLISTA: " + {{ shopping_list.name|tojson }} + "\n";
             text += "━━━━━━━━━━━━━━━━━━━━\n\n";
             
             {% for category, items in categories.items() %}
-            text += "{{ items[0].emoji if items else '🛒' }} {{ category|upper }}\n";
+            text += {{ (items[0].emoji if items else '🛒')|tojson }} + " " + {{ (category|upper)|tojson }} + "\n";
             {% for item_data in items %}
-            text += "  ☐ {{ item_data.product.name if item_data.product else 'Produkt' }} ({{ item_data.item.quantity }} st)";
+            text += "  ☐ " + {{ (item_data.product.name if item_data.product else 'Produkt')|tojson }} + " (" + {{ item_data.item.quantity|tojson }} + " st)";
             {% if item_data.price %}
             text += " - {{ '%.0f'|format(item_data.price * item_data.item.quantity) }} kr";
             {% endif %}
@@ -655,7 +724,7 @@
             text += "━━━━━━━━━━━━━━━━━━━━\n";
             text += "💰 Totalt: ca {{ '%.0f'|format(shopping_list.total_cost or 0) }} kr\n";
             {% if shopping_list.store %}
-            text += "🏪 Butik: {{ shopping_list.store }}\n";
+            text += "🏪 Butik: " + {{ shopping_list.store|tojson }} + "\n";
             {% endif %}
             
             return text;
@@ -705,7 +774,7 @@
         }
         
         function shareToEmail() {
-            const subject = encodeURIComponent("🛒 Inköpslista: {{ shopping_list.name }}");
+            const subject = encodeURIComponent("🛒 Inköpslista: " + {{ shopping_list.name|tojson }});
             const body = encodeURIComponent(generateShareText());
             window.location.href = `mailto:?subject=${subject}&body=${body}`;
             closeShareMenu();
@@ -736,7 +805,7 @@
         function nativeShare() {
             if (navigator.share) {
                 navigator.share({
-                    title: '🛒 Inköpslista: {{ shopping_list.name }}',
+                    title: '🛒 Inköpslista: ' + {{ shopping_list.name|tojson }},
                     text: generateShareText(),
                     url: window.location.href
                 }).catch(err => console.log('Delning avbruten'));

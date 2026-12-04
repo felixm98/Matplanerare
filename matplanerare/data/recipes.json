@@ -1,0 +1,1219 @@
+{
+ "_comment": "Receptmallar för regelbaserad planering när AI inte är tillgänglig. Gram per portion; skalas efter kalorimål.",
+ "ingredients": {
+  "havregryn": {
+   "search": "havregryn",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 370,
+    "protein": 13,
+    "carbs": 59,
+    "fat": 7
+   },
+   "tags": [
+    "gluten"
+   ]
+  },
+  "glutenfria havregryn": {
+   "search": "glutenfria havregryn",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 370,
+    "protein": 13,
+    "carbs": 59,
+    "fat": 7
+   },
+   "tags": []
+  },
+  "mjölk": {
+   "search": "mellanmjölk",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 46,
+    "protein": 3.5,
+    "carbs": 4.8,
+    "fat": 1.5
+   },
+   "tags": [
+    "lactose",
+    "animal"
+   ]
+  },
+  "havredryck": {
+   "search": "havredryck",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 46,
+    "protein": 1,
+    "carbs": 6.7,
+    "fat": 1.5
+   },
+   "tags": []
+  },
+  "fullkornsbröd": {
+   "search": "fullkornsbröd",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 240,
+    "protein": 9,
+    "carbs": 40,
+    "fat": 4
+   },
+   "tags": [
+    "gluten"
+   ]
+  },
+  "smör": {
+   "search": "smör",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 720,
+    "protein": 0.5,
+    "carbs": 0.5,
+    "fat": 80
+   },
+   "tags": [
+    "lactose",
+    "animal"
+   ]
+  },
+  "ost": {
+   "search": "hushållsost",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 320,
+    "protein": 27,
+    "carbs": 0,
+    "fat": 26
+   },
+   "tags": [
+    "lactose",
+    "animal"
+   ]
+  },
+  "ägg": {
+   "search": "ägg",
+   "category": "protein",
+   "per100g": {
+    "kcal": 143,
+    "protein": 13,
+    "carbs": 0.7,
+    "fat": 10
+   },
+   "tags": [
+    "eggs",
+    "animal"
+   ]
+  },
+  "yoghurt": {
+   "search": "yoghurt naturell",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 60,
+    "protein": 3.5,
+    "carbs": 4.5,
+    "fat": 3
+   },
+   "tags": [
+    "lactose",
+    "animal"
+   ]
+  },
+  "kvarg": {
+   "search": "kvarg naturell",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 62,
+    "protein": 11,
+    "carbs": 3.5,
+    "fat": 0.3
+   },
+   "tags": [
+    "lactose",
+    "animal"
+   ]
+  },
+  "banan": {
+   "search": "banan",
+   "category": "frukt",
+   "per100g": {
+    "kcal": 95,
+    "protein": 1.2,
+    "carbs": 21,
+    "fat": 0.3
+   },
+   "tags": []
+  },
+  "äpple": {
+   "search": "äpple",
+   "category": "frukt",
+   "per100g": {
+    "kcal": 52,
+    "protein": 0.3,
+    "carbs": 12,
+    "fat": 0.2
+   },
+   "tags": []
+  },
+  "blåbär": {
+   "search": "blåbär frysta",
+   "category": "frukt",
+   "per100g": {
+    "kcal": 45,
+    "protein": 0.7,
+    "carbs": 8,
+    "fat": 0.6
+   },
+   "tags": []
+  },
+  "jordnötssmör": {
+   "search": "jordnötssmör",
+   "category": "skafferi",
+   "per100g": {
+    "kcal": 600,
+    "protein": 25,
+    "carbs": 15,
+    "fat": 50
+   },
+   "tags": [
+    "nuts"
+   ]
+  },
+  "kycklingfilé": {
+   "search": "kycklingfilé",
+   "category": "protein",
+   "per100g": {
+    "kcal": 110,
+    "protein": 23,
+    "carbs": 0,
+    "fat": 1.5
+   },
+   "tags": [
+    "meat",
+    "animal"
+   ]
+  },
+  "nötfärs": {
+   "search": "nötfärs",
+   "category": "protein",
+   "per100g": {
+    "kcal": 200,
+    "protein": 19,
+    "carbs": 0,
+    "fat": 13
+   },
+   "tags": [
+    "meat",
+    "animal"
+   ]
+  },
+  "laxfilé": {
+   "search": "laxfilé",
+   "category": "protein",
+   "per100g": {
+    "kcal": 200,
+    "protein": 20,
+    "carbs": 0,
+    "fat": 13
+   },
+   "tags": [
+    "fish",
+    "animal"
+   ]
+  },
+  "torskfilé": {
+   "search": "torskfilé",
+   "category": "protein",
+   "per100g": {
+    "kcal": 80,
+    "protein": 18,
+    "carbs": 0,
+    "fat": 0.7
+   },
+   "tags": [
+    "fish",
+    "animal"
+   ]
+  },
+  "fläskfilé": {
+   "search": "fläskfilé",
+   "category": "protein",
+   "per100g": {
+    "kcal": 120,
+    "protein": 22,
+    "carbs": 0,
+    "fat": 3
+   },
+   "tags": [
+    "meat",
+    "animal"
+   ]
+  },
+  "falukorv": {
+   "search": "falukorv",
+   "category": "protein",
+   "per100g": {
+    "kcal": 230,
+    "protein": 10,
+    "carbs": 6,
+    "fat": 19
+   },
+   "tags": [
+    "meat",
+    "animal"
+   ]
+  },
+  "kikärtor": {
+   "search": "kikärtor",
+   "category": "protein",
+   "per100g": {
+    "kcal": 120,
+    "protein": 7,
+    "carbs": 15,
+    "fat": 2.5
+   },
+   "tags": []
+  },
+  "röda linser": {
+   "search": "röda linser",
+   "category": "protein",
+   "per100g": {
+    "kcal": 340,
+    "protein": 24,
+    "carbs": 50,
+    "fat": 1.5
+   },
+   "tags": []
+  },
+  "tofu": {
+   "search": "tofu",
+   "category": "protein",
+   "per100g": {
+    "kcal": 130,
+    "protein": 13,
+    "carbs": 2,
+    "fat": 8
+   },
+   "tags": [
+    "soy"
+   ]
+  },
+  "sojafärs": {
+   "search": "vegofärs",
+   "category": "protein",
+   "per100g": {
+    "kcal": 180,
+    "protein": 17,
+    "carbs": 8,
+    "fat": 8
+   },
+   "tags": [
+    "soy"
+   ]
+  },
+  "pasta": {
+   "search": "pasta",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 355,
+    "protein": 12,
+    "carbs": 70,
+    "fat": 2
+   },
+   "tags": [
+    "gluten"
+   ]
+  },
+  "ris": {
+   "search": "jasminris",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 350,
+    "protein": 7,
+    "carbs": 78,
+    "fat": 0.6
+   },
+   "tags": []
+  },
+  "potatis": {
+   "search": "potatis",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 80,
+    "protein": 2,
+    "carbs": 17,
+    "fat": 0.1
+   },
+   "tags": []
+  },
+  "tortillabröd": {
+   "search": "tortilla",
+   "category": "kolhydrater",
+   "per100g": {
+    "kcal": 300,
+    "protein": 8,
+    "carbs": 50,
+    "fat": 7
+   },
+   "tags": [
+    "gluten"
+   ]
+  },
+  "krossade tomater": {
+   "search": "krossade tomater",
+   "category": "skafferi",
+   "per100g": {
+    "kcal": 25,
+    "protein": 1.2,
+    "carbs": 4,
+    "fat": 0.2
+   },
+   "tags": []
+  },
+  "kokosmjölk": {
+   "search": "kokosmjölk",
+   "category": "skafferi",
+   "per100g": {
+    "kcal": 180,
+    "protein": 1.5,
+    "carbs": 3,
+    "fat": 18
+   },
+   "tags": []
+  },
+  "matlagningsgrädde": {
+   "search": "matlagningsgrädde",
+   "category": "mejeri",
+   "per100g": {
+    "kcal": 150,
+    "protein": 3,
+    "carbs": 4,
+    "fat": 13
+   },
+   "tags": [
+    "lactose",
+    "animal"
+   ]
+  },
+  "gul lök": {
+   "search": "gul lök",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 40,
+    "protein": 1.2,
+    "carbs": 8,
+    "fat": 0.1
+   },
+   "tags": []
+  },
+  "vitlök": {
+   "search": "vitlök",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 130,
+    "protein": 6,
+    "carbs": 25,
+    "fat": 0.5
+   },
+   "tags": []
+  },
+  "morot": {
+   "search": "morötter",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 35,
+    "protein": 0.8,
+    "carbs": 7,
+    "fat": 0.2
+   },
+   "tags": []
+  },
+  "broccoli": {
+   "search": "broccoli",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 34,
+    "protein": 3,
+    "carbs": 4,
+    "fat": 0.4
+   },
+   "tags": []
+  },
+  "paprika": {
+   "search": "paprika",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 30,
+    "protein": 1,
+    "carbs": 5,
+    "fat": 0.3
+   },
+   "tags": []
+  },
+  "tomat": {
+   "search": "tomater",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 20,
+    "protein": 0.9,
+    "carbs": 3,
+    "fat": 0.2
+   },
+   "tags": []
+  },
+  "gurka": {
+   "search": "gurka",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 12,
+    "protein": 0.7,
+    "carbs": 2,
+    "fat": 0.1
+   },
+   "tags": []
+  },
+  "sallad": {
+   "search": "sallad",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 15,
+    "protein": 1.3,
+    "carbs": 2,
+    "fat": 0.2
+   },
+   "tags": []
+  },
+  "spenat": {
+   "search": "spenat fryst",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 25,
+    "protein": 3,
+    "carbs": 1,
+    "fat": 0.5
+   },
+   "tags": []
+  },
+  "majs": {
+   "search": "majs",
+   "category": "grönsaker",
+   "per100g": {
+    "kcal": 85,
+    "protein": 3,
+    "carbs": 15,
+    "fat": 1.2
+   },
+   "tags": []
+  },
+  "olivolja": {
+   "search": "olivolja",
+   "category": "skafferi",
+   "per100g": {
+    "kcal": 880,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100
+   },
+   "tags": []
+  },
+  "rapsolja": {
+   "search": "rapsolja",
+   "category": "skafferi",
+   "per100g": {
+    "kcal": 880,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100
+   },
+   "tags": []
+  },
+  "nötter": {
+   "search": "nötmix",
+   "category": "skafferi",
+   "per100g": {
+    "kcal": 600,
+    "protein": 18,
+    "carbs": 15,
+    "fat": 52
+   },
+   "tags": [
+    "nuts"
+   ]
+  }
+ },
+ "recipes": [
+  {
+   "name": "Havregrynsgröt med banan och mjölk",
+   "meal_type": "frukost",
+   "prep_time_minutes": 10,
+   "ingredients": [
+    {
+     "key": "havregryn",
+     "grams": 70
+    },
+    {
+     "key": "mjölk",
+     "grams": 200
+    },
+    {
+     "key": "banan",
+     "grams": 60
+    }
+   ],
+   "instructions": [
+    "Koka havregryn med vatten och en nypa salt i 3–4 minuter.",
+    "Servera med mjölk och skivad banan."
+   ],
+   "substitutions": {
+    "vegan": {
+     "mjölk": "havredryck"
+    },
+    "gluten": {
+     "havregryn": "glutenfria havregryn"
+    },
+    "lactose": {
+     "mjölk": "havredryck"
+    }
+   }
+  },
+  {
+   "name": "Fullkornsmacka med ost och ägg",
+   "meal_type": "frukost",
+   "prep_time_minutes": 10,
+   "ingredients": [
+    {
+     "key": "fullkornsbröd",
+     "grams": 80
+    },
+    {
+     "key": "smör",
+     "grams": 8
+    },
+    {
+     "key": "ost",
+     "grams": 25
+    },
+    {
+     "key": "ägg",
+     "grams": 60
+    },
+    {
+     "key": "gurka",
+     "grams": 40
+    }
+   ],
+   "instructions": [
+    "Koka ägget 8 minuter.",
+    "Bred smör på brödet, lägg på ost, skivat ägg och gurka."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Yoghurt med blåbär och havregryn",
+   "meal_type": "frukost",
+   "prep_time_minutes": 5,
+   "ingredients": [
+    {
+     "key": "yoghurt",
+     "grams": 250
+    },
+    {
+     "key": "blåbär",
+     "grams": 75
+    },
+    {
+     "key": "havregryn",
+     "grams": 40
+    }
+   ],
+   "instructions": [
+    "Toppa yoghurten med blåbär och havregryn."
+   ],
+   "substitutions": {
+    "lactose": {
+     "yoghurt": "havredryck"
+    },
+    "vegan": {
+     "yoghurt": "havredryck"
+    },
+    "gluten": {
+     "havregryn": "glutenfria havregryn"
+    }
+   }
+  },
+  {
+   "name": "Kvarg med äpple och nötter",
+   "meal_type": "frukost",
+   "prep_time_minutes": 5,
+   "ingredients": [
+    {
+     "key": "kvarg",
+     "grams": 200
+    },
+    {
+     "key": "äpple",
+     "grams": 120
+    },
+    {
+     "key": "nötter",
+     "grams": 20
+    }
+   ],
+   "instructions": [
+    "Tärna äpplet och blanda med kvarg.",
+    "Toppa med hackade nötter."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Krämig kycklinggryta med ris",
+   "meal_type": "lunch",
+   "prep_time_minutes": 30,
+   "ingredients": [
+    {
+     "key": "kycklingfilé",
+     "grams": 150
+    },
+    {
+     "key": "matlagningsgrädde",
+     "grams": 60
+    },
+    {
+     "key": "gul lök",
+     "grams": 50
+    },
+    {
+     "key": "paprika",
+     "grams": 80
+    },
+    {
+     "key": "ris",
+     "grams": 75
+    },
+    {
+     "key": "rapsolja",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Koka riset enligt förpackningen.",
+    "Strimla kyckling och bryn i olja.",
+    "Tillsätt lök och paprika, fräs 3 minuter.",
+    "Häll i grädde, låt puttra 10 minuter och smaka av."
+   ],
+   "substitutions": {
+    "lactose": {
+     "matlagningsgrädde": "kokosmjölk"
+    }
+   }
+  },
+  {
+   "name": "Spaghetti med köttfärssås",
+   "meal_type": "middag",
+   "prep_time_minutes": 30,
+   "ingredients": [
+    {
+     "key": "nötfärs",
+     "grams": 125
+    },
+    {
+     "key": "pasta",
+     "grams": 100
+    },
+    {
+     "key": "krossade tomater",
+     "grams": 150
+    },
+    {
+     "key": "gul lök",
+     "grams": 50
+    },
+    {
+     "key": "morot",
+     "grams": 50
+    },
+    {
+     "key": "vitlök",
+     "grams": 5
+    },
+    {
+     "key": "olivolja",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Fräs hackad lök, vitlök och riven morot i olja.",
+    "Bryn färsen.",
+    "Tillsätt krossade tomater och låt koka 15 minuter.",
+    "Koka pastan och servera med såsen."
+   ],
+   "substitutions": {
+    "vegetarian": {
+     "nötfärs": "sojafärs"
+    },
+    "vegan": {
+     "nötfärs": "sojafärs"
+    }
+   }
+  },
+  {
+   "name": "Ugnsbakad lax med potatis och broccoli",
+   "meal_type": "middag",
+   "prep_time_minutes": 35,
+   "ingredients": [
+    {
+     "key": "laxfilé",
+     "grams": 140
+    },
+    {
+     "key": "potatis",
+     "grams": 250
+    },
+    {
+     "key": "broccoli",
+     "grams": 120
+    },
+    {
+     "key": "olivolja",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Sätt ugnen på 200 °C.",
+    "Koka potatisen.",
+    "Lägg laxen i form, ringla olja över, salta och peppra. Baka 18 minuter.",
+    "Ånga broccolin och servera."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Kikärtsgryta med kokos och ris",
+   "meal_type": "middag",
+   "prep_time_minutes": 30,
+   "ingredients": [
+    {
+     "key": "kikärtor",
+     "grams": 150
+    },
+    {
+     "key": "kokosmjölk",
+     "grams": 100
+    },
+    {
+     "key": "krossade tomater",
+     "grams": 100
+    },
+    {
+     "key": "gul lök",
+     "grams": 50
+    },
+    {
+     "key": "spenat",
+     "grams": 60
+    },
+    {
+     "key": "ris",
+     "grams": 70
+    },
+    {
+     "key": "vitlök",
+     "grams": 5
+    }
+   ],
+   "instructions": [
+    "Koka riset.",
+    "Fräs lök och vitlök.",
+    "Tillsätt kikärtor, tomater och kokosmjölk, låt puttra 10 minuter.",
+    "Rör ner spenaten och servera med riset."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Fläskfilé med potatis och sallad",
+   "meal_type": "middag",
+   "prep_time_minutes": 35,
+   "ingredients": [
+    {
+     "key": "fläskfilé",
+     "grams": 150
+    },
+    {
+     "key": "potatis",
+     "grams": 250
+    },
+    {
+     "key": "sallad",
+     "grams": 50
+    },
+    {
+     "key": "tomat",
+     "grams": 80
+    },
+    {
+     "key": "gurka",
+     "grams": 60
+    },
+    {
+     "key": "rapsolja",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Koka potatisen.",
+    "Bryn fläskfilén runt om och låt den bli klar i ugn 175 °C ca 15 minuter.",
+    "Skär upp en enkel sallad och servera."
+   ],
+   "substitutions": {
+    "vegetarian": {
+     "fläskfilé": "tofu"
+    },
+    "vegan": {
+     "fläskfilé": "tofu"
+    }
+   }
+  },
+  {
+   "name": "Torsk med äggsås och potatis",
+   "meal_type": "middag",
+   "prep_time_minutes": 30,
+   "ingredients": [
+    {
+     "key": "torskfilé",
+     "grams": 150
+    },
+    {
+     "key": "potatis",
+     "grams": 250
+    },
+    {
+     "key": "ägg",
+     "grams": 60
+    },
+    {
+     "key": "mjölk",
+     "grams": 100
+    },
+    {
+     "key": "smör",
+     "grams": 10
+    },
+    {
+     "key": "morot",
+     "grams": 80
+    }
+   ],
+   "instructions": [
+    "Koka potatis och ägg.",
+    "Ugnsbaka torsken i 15 minuter på 200 °C.",
+    "Gör en snabb sås av smör, mjölk och hackat ägg.",
+    "Servera med kokta morötter."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Tacos med kyckling",
+   "meal_type": "middag",
+   "prep_time_minutes": 25,
+   "ingredients": [
+    {
+     "key": "kycklingfilé",
+     "grams": 130
+    },
+    {
+     "key": "tortillabröd",
+     "grams": 80
+    },
+    {
+     "key": "tomat",
+     "grams": 80
+    },
+    {
+     "key": "sallad",
+     "grams": 40
+    },
+    {
+     "key": "majs",
+     "grams": 50
+    },
+    {
+     "key": "ost",
+     "grams": 25
+    },
+    {
+     "key": "rapsolja",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Strimla och stek kycklingen med tacokrydda.",
+    "Hacka grönsakerna.",
+    "Fyll tortillabröden."
+   ],
+   "substitutions": {
+    "vegetarian": {
+     "kycklingfilé": "sojafärs"
+    },
+    "vegan": {
+     "kycklingfilé": "sojafärs",
+     "ost": "majs"
+    }
+   }
+  },
+  {
+   "name": "Linssoppa med bröd",
+   "meal_type": "lunch",
+   "prep_time_minutes": 30,
+   "ingredients": [
+    {
+     "key": "röda linser",
+     "grams": 70
+    },
+    {
+     "key": "krossade tomater",
+     "grams": 150
+    },
+    {
+     "key": "morot",
+     "grams": 80
+    },
+    {
+     "key": "gul lök",
+     "grams": 50
+    },
+    {
+     "key": "fullkornsbröd",
+     "grams": 60
+    },
+    {
+     "key": "olivolja",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Fräs lök och morot i olja.",
+    "Tillsätt linser, tomater och 5 dl vatten, koka 15 minuter.",
+    "Mixa slät och servera med bröd."
+   ],
+   "substitutions": {
+    "gluten": {
+     "fullkornsbröd": "potatis"
+    }
+   }
+  },
+  {
+   "name": "Pasta med tofu, broccoli och vitlök",
+   "meal_type": "lunch",
+   "prep_time_minutes": 20,
+   "ingredients": [
+    {
+     "key": "pasta",
+     "grams": 100
+    },
+    {
+     "key": "tofu",
+     "grams": 125
+    },
+    {
+     "key": "broccoli",
+     "grams": 120
+    },
+    {
+     "key": "vitlök",
+     "grams": 5
+    },
+    {
+     "key": "olivolja",
+     "grams": 10
+    }
+   ],
+   "instructions": [
+    "Koka pastan, lägg i broccolin sista 3 minuterna.",
+    "Stek tärnad tofu och vitlök i olja.",
+    "Blanda och smaka av."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Falukorv med stuvade makaroner",
+   "meal_type": "lunch",
+   "prep_time_minutes": 25,
+   "ingredients": [
+    {
+     "key": "falukorv",
+     "grams": 120
+    },
+    {
+     "key": "pasta",
+     "grams": 90
+    },
+    {
+     "key": "mjölk",
+     "grams": 150
+    },
+    {
+     "key": "smör",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Koka makaronerna och häll av.",
+    "Tillsätt mjölk och smör, låt sjuda tills det tjocknar.",
+    "Stek korven och servera."
+   ],
+   "substitutions": {
+    "vegetarian": {
+     "falukorv": "sojafärs"
+    }
+   }
+  },
+  {
+   "name": "Omelett med spenat och ost",
+   "meal_type": "lunch",
+   "prep_time_minutes": 15,
+   "ingredients": [
+    {
+     "key": "ägg",
+     "grams": 150
+    },
+    {
+     "key": "spenat",
+     "grams": 60
+    },
+    {
+     "key": "ost",
+     "grams": 30
+    },
+    {
+     "key": "fullkornsbröd",
+     "grams": 60
+    },
+    {
+     "key": "smör",
+     "grams": 8
+    }
+   ],
+   "instructions": [
+    "Vispa äggen med lite salt.",
+    "Stek i smör, lägg på spenat och ost.",
+    "Vik ihop och servera med bröd."
+   ],
+   "substitutions": {}
+  },
+  {
+   "name": "Kycklingsallad med potatis",
+   "meal_type": "lunch",
+   "prep_time_minutes": 25,
+   "ingredients": [
+    {
+     "key": "kycklingfilé",
+     "grams": 130
+    },
+    {
+     "key": "potatis",
+     "grams": 200
+    },
+    {
+     "key": "sallad",
+     "grams": 60
+    },
+    {
+     "key": "tomat",
+     "grams": 80
+    },
+    {
+     "key": "gurka",
+     "grams": 60
+    },
+    {
+     "key": "olivolja",
+     "grams": 10
+    }
+   ],
+   "instructions": [
+    "Koka potatisen och låt svalna.",
+    "Stek kycklingen.",
+    "Blanda allt med olja och salt."
+   ],
+   "substitutions": {
+    "vegetarian": {
+     "kycklingfilé": "kikärtor"
+    },
+    "vegan": {
+     "kycklingfilé": "kikärtor"
+    }
+   }
+  },
+  {
+   "name": "Banan och jordnötssmör",
+   "meal_type": "mellanmål",
+   "prep_time_minutes": 2,
+   "ingredients": [
+    {
+     "key": "banan",
+     "grams": 120
+    },
+    {
+     "key": "jordnötssmör",
+     "grams": 20
+    }
+   ],
+   "instructions": [
+    "Skiva bananen och toppa med jordnötssmör."
+   ],
+   "substitutions": {
+    "nuts": {
+     "jordnötssmör": "kvarg"
+    }
+   }
+  },
+  {
+   "name": "Äpple och kvarg",
+   "meal_type": "mellanmål",
+   "prep_time_minutes": 2,
+   "ingredients": [
+    {
+     "key": "äpple",
+     "grams": 150
+    },
+    {
+     "key": "kvarg",
+     "grams": 150
+    }
+   ],
+   "instructions": [
+    "Skär äpplet i klyftor och ät med kvarg."
+   ],
+   "substitutions": {
+    "lactose": {
+     "kvarg": "nötter"
+    },
+    "vegan": {
+     "kvarg": "nötter"
+    }
+   }
+  },
+  {
+   "name": "Morötter och ostsmörgås",
+   "meal_type": "mellanmål",
+   "prep_time_minutes": 3,
+   "ingredients": [
+    {
+     "key": "morot",
+     "grams": 100
+    },
+    {
+     "key": "fullkornsbröd",
+     "grams": 40
+    },
+    {
+     "key": "ost",
+     "grams": 20
+    }
+   ],
+   "instructions": [
+    "Skala morötterna och gör en ostsmörgås."
+   ],
+   "substitutions": {}
+  }
+ ]
+}

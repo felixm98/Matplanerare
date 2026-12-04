@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Fel {{ code }} - Matplaneraren{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="display-5">{{ code }}</h1>
+    <p class="lead">{{ message }}</p>
+    <a href="/" class="btn btn-primary">Till startsidan</a>
+</div>
+{% endblock %}

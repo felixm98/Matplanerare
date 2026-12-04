@@ -26,6 +26,8 @@
                 · Mål: {{ plan.calories_target }} kcal/dag
                 {% endif %}
             </p>
+            <div id="regenerateStatus" class="text-muted small" role="status" aria-live="polite"></div>
+            <div id="regenerateError" class="alert alert-danger d-none mt-2" role="alert"></div>
         </div>
         <div class="col-auto d-flex gap-2">
             {% if has_ai_recipes %}
@@ -33,7 +35,7 @@
                 <i class="bi bi-arrow-clockwise me-2"></i>Generera om recept
             </button>
             {% endif %}
-            <a href="{{ url_for('shopping_list_view', list_id=shopping_list.id) }}" class="btn btn-success">
+            <a href="{{ url_for('pages.shopping_list_view', list_id=shopping_list.id) }}" class="btn btn-success">
                 <i class="bi bi-phone me-2"></i>Handla-vy
             </a>
         </div>
@@ -115,7 +117,7 @@
     </div>
 
     <!-- Måltider -->
-    <div id="mealsContainer">
+    <div id="mealsContainer" aria-live="polite">
         <!-- Fylls i med JavaScript -->
     </div>
 
@@ -137,15 +139,15 @@
 {% block extra_js %}
 <script>
 // ============== DATA FRÅN SERVERN ==============
-const shoppingList = {{ shopping_list_json|safe }};
-const planData = {{ plan_json|safe }};
-const days = {{ shopping_list.days }};
-const householdSize = {{ shopping_list.household_size or 1 }};
-const listId = {{ shopping_list.id }};
+const shoppingList = {{ shopping_list_data|tojson }} || { items: [] };
+const planData = {{ plan_data|tojson }};
+const days = Number({{ shopping_list.days|tojson }}) || 1;
+const householdSize = Number({{ (shopping_list.household_size or 1)|tojson }}) || 1;
+const listId = Number({{ shopping_list.id|tojson }});
 
 // AI-recept data
 const hasAIRecipes = {{ 'true' if has_ai_recipes else 'false' }};
-const aiRecipes = {{ recipes_json|safe }};
+const aiRecipes = (function (r) { return Array.isArray(r) ? r : ((r && Array.isArray(r.recipes)) ? r.recipes : []); })({{ recipes_data|tojson }});
 
 // Hämta mål från plan - hantera att daily_targets innehåller objekt med {value, mode}
 function getTargetValue(planData, nutrient, defaultValue) {
@@ -185,7 +187,6 @@ const plan = {
     fat_target: getTargetValue(planData, 'fat', 65)
 };
 
-console.log('Plan targets:', plan); // Debug
 
 // ============== BERÄKNA TILLGÄNGLIG MAT ==============
 function parseWeight(weightStr) {
@@ -237,7 +238,7 @@ let totalAvailableProtein = 0;
 let totalAvailableCarbs = 0;
 let totalAvailableFat = 0;
 
-shoppingList.items.forEach(item => {
+(shoppingList.items || []).forEach(item => {
     if (!item.product) return;
     
     const packGrams = parseWeight(item.product.weight);
@@ -537,9 +538,9 @@ function showDay(dayNumber) {
             <div class="card mb-3 ${isMainMeal ? '' : 'border-secondary'}">
                 <div class="card-header ${isMainMeal ? 'bg-success text-white' : 'bg-light'}">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">${meal.name}</h5>
+                        <h5 class="mb-0">${escapeHtml(meal.name)}</h5>
                         <span class="badge ${isMainMeal ? 'bg-light text-success' : 'bg-secondary'}">
-                            ${meal.totals.calories} kcal
+                            ${escapeHtml(meal.totals.calories)} kcal
                         </span>
                     </div>
                 </div>
@@ -557,12 +558,12 @@ function showDay(dayNumber) {
                 const icon = getCategoryIcon(product.category);
                 html += `
                     <li class="mb-2 d-flex align-items-center">
-                        <span class="me-2">${icon}</span>
+                        <span class="me-2" aria-hidden="true">${escapeHtml(icon)}</span>
                         <span class="flex-grow-1">
-                            <strong>${product.name}</strong><br>
-                            <small class="text-muted">${product.portion}</small>
+                            <strong>${escapeHtml(product.name)}</strong><br>
+                            <small class="text-muted">${escapeHtml(product.portion)}</small>
                         </span>
-                        <span class="badge bg-light text-dark">${product.calories} kcal</span>
+                        <span class="badge bg-light text-dark">${escapeHtml(product.calories)} kcal</span>
                     </li>
                 `;
             });
@@ -657,7 +658,7 @@ function showAIRecipesForDay(dayNumber) {
     html += `
         <div class="alert alert-info mb-3">
             <i class="bi bi-robot me-2"></i>
-            <strong>AI-genererade recept</strong> - Dessa recept har skapats baserat på dina preferenser och ingredienser från Matspar.
+            <strong>AI-genererade recept</strong> - Dessa recept har skapats baserat på dina preferenser och varor och priser från din valda butik.
             <button class="btn btn-sm btn-outline-info float-end" onclick="regenerateRecipes()">
                 <i class="bi bi-arrow-clockwise me-1"></i>Generera nya recept
             </button>
@@ -669,7 +670,7 @@ function showAIRecipesForDay(dayNumber) {
         if (!recipe) return;
         
         const isMainMeal = ['frukost', 'lunch', 'middag'].includes(mealType);
-        const mealCalories = recipe.calories_per_portion * (householdSize || 1);
+        const mealCalories = (Number(recipe.calories_per_portion) || 0) * (householdSize || 1);
         
         // Beräkna ungefärlig näring baserat på kalorier
         const mealProtein = Math.round(mealCalories * 0.15 / 4); // 15% av kalorier från protein
@@ -688,7 +689,7 @@ function showAIRecipesForDay(dayNumber) {
             <div class="card mb-3 ${isMainMeal ? '' : 'border-secondary'}">
                 <div class="card-header ${isMainMeal ? 'bg-success text-white' : 'bg-light'}">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0">${mealLabels[mealType] || mealType}</h5>
+                        <h5 class="mb-0">${escapeHtml(mealLabels[mealType] || mealType)}</h5>
                         <span class="badge ${isMainMeal ? 'bg-light text-success' : 'bg-secondary'}">
                             ${Math.round(mealCalories)} kcal
                         </span>
@@ -696,18 +697,18 @@ function showAIRecipesForDay(dayNumber) {
                 </div>
                 <div class="card-body">
                     <h4 class="text-primary mb-3">
-                        <i class="bi bi-book me-2"></i>${recipe.name}
+                        <i class="bi bi-book me-2"></i>${escapeHtml(recipe.name)}
                     </h4>
                     <div class="row">
                         <div class="col-md-6">
-                            <h6 class="text-muted mb-2"><i class="bi bi-basket me-1"></i>Ingredienser (${recipe.portions || 1} portioner):</h6>
+                            <h6 class="text-muted mb-2"><i class="bi bi-basket me-1"></i>Ingredienser (${escapeHtml(recipe.portions || 1)} portioner):</h6>
                             <ul class="list-group list-group-flush mb-3">
         `;
         
         ingredients.forEach(ing => {
             html += `
                 <li class="list-group-item py-2">
-                    <i class="bi bi-check-circle text-success me-2"></i>${ing}
+                    <i class="bi bi-check-circle text-success me-2"></i>${escapeHtml(typeof ing === 'object' && ing !== null ? [ing.amount, ing.unit, ing.name].filter(Boolean).join(' ') : ing)}
                 </li>
             `;
         });
@@ -717,14 +718,14 @@ function showAIRecipesForDay(dayNumber) {
                         </div>
                         <div class="col-md-6">
                             <h6 class="text-muted mb-2">
-                                <i class="bi bi-clock me-1"></i>Tillagning (${recipe.prep_time_minutes || '?'} min):
+                                <i class="bi bi-clock me-1"></i>Tillagning (${escapeHtml(recipe.prep_time_minutes || '?')} min):
                             </h6>
                             <ol class="list-group list-group-numbered list-group-flush">
         `;
         
         instructions.forEach(step => {
             html += `
-                <li class="list-group-item py-2">${step}</li>
+                <li class="list-group-item py-2">${escapeHtml(step)}</li>
             `;
         });
         
@@ -773,43 +774,62 @@ function showAIRecipesForDay(dayNumber) {
 
 async function regenerateRecipes() {
     const btn = document.getElementById('regenerateBtn');
+    const statusEl = document.getElementById('regenerateStatus');
+    const setStatus = (text) => { if (statusEl) statusEl.textContent = text || ''; };
     if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Genererar...';
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Genererar...';
     }
+    setStatus('Startar generering av nya recept...');
     
     try {
-        const response = await fetch(`/api/shopping-lists/${listId}/regenerate-recipes`, {
+        const response = await fetch(`/api/shopping-lists/${Number(listId)}/regenerate-recipes`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             }
         });
         
-        const data = await response.json();
-        
-        if (data.error) {
-            alert('Kunde inte generera nya recept: ' + data.error);
-        } else {
-            // Ladda om sidan för att se nya recept
-            window.location.reload();
+        if (!response.ok) {
+            throw new Error(await readErrorMessage(response, 'Okänt fel'));
         }
+        
+        const data = await response.json();
+        if (data && data.error) {
+            throw new Error(data.error);
+        }
+        
+        if (response.status === 202 && data && data.job_id) {
+            await waitForJob(data.job_id, (progressText) => setStatus(progressText));
+        }
+        
+        // Ladda om sidan för att se nya recept
+        setStatus('Klart! Laddar om...');
+        window.location.reload();
+        return;
     } catch (err) {
         console.error('Fel vid regenerering:', err);
-        alert('Ett fel uppstod. Försök igen.');
-    } finally {
-        if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-arrow-clockwise me-2"></i>Generera om recept';
-        }
+        setStatus('');
+        showRegenerateError('Kunde inte generera nya recept: ' + (err.message || 'Okänt fel'));
+    }
+    
+    if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-arrow-clockwise me-2"></i>Generera om recept';
     }
 }
 
+function showRegenerateError(message) {
+    const el = document.getElementById('regenerateError');
+    if (!el) {
+        alert(message);
+        return;
+    }
+    el.innerHTML = `<i class="bi bi-exclamation-octagon me-2"></i>${escapeHtml(message)}`;
+    el.classList.remove('d-none');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Tillgänglig mat per dag:', Math.round(dailyCaloriesFromFood), 'kcal');
-    console.log('Mål per dag:', plan.calories_target, 'kcal');
-    console.log('Täckning:', Math.round(calorieCoverage), '%');
-    console.log('Har AI-recept:', hasAIRecipes);
     
     // Om vi har AI-recept, visa dem istället
     if (hasAIRecipes && aiRecipes.length > 0) {

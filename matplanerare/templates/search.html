@@ -14,7 +14,7 @@
                     <form id="searchForm">
                         <div class="input-group input-group-lg">
                             <input type="text" class="form-control" id="searchQuery" 
-                                   placeholder="Sök t.ex. mjölk, bröd, kyckling..." autofocus>
+                                   placeholder="Sök t.ex. mjölk, bröd, kyckling..." aria-label="Sök produkter" autofocus>
                             <button class="btn btn-primary" type="submit">
                                 <i class="bi bi-search me-2"></i>Sök
                             </button>
@@ -31,14 +31,14 @@
                 </div>
             </div>
 
-            <div id="loadingIndicator" class="text-center py-5" style="display: none;">
-                <div class="spinner-border text-primary" role="status">
+            <div id="loadingIndicator" class="text-center py-5" style="display: none;" role="status" aria-live="polite">
+                <div class="spinner-border text-primary" aria-hidden="true">
                     <span class="visually-hidden">Söker...</span>
                 </div>
                 <p class="mt-2 text-muted">Söker produkter...</p>
             </div>
 
-            <div id="searchResults">
+            <div id="searchResults" aria-live="polite">
                 <!-- Resultat visas här -->
             </div>
         </div>
@@ -51,7 +51,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Lägg till i inköpslista</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Stäng"></button>
             </div>
             <div class="modal-body">
                 <p id="modalProductName" class="fw-bold"></p>
@@ -97,14 +97,17 @@ document.getElementById('searchForm').addEventListener('submit', async (e) => {
     
     try {
         const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=20`);
+        if (!response.ok) {
+            throw new Error(await readErrorMessage(response, 'Ett fel uppstod vid sökning. Försök igen.'));
+        }
         const products = await response.json();
         
-        displayResults(products);
+        displayResults(Array.isArray(products) ? products : []);
     } catch (error) {
         document.getElementById('searchResults').innerHTML = `
-            <div class="alert alert-danger">
+            <div class="alert alert-danger" role="alert">
                 <i class="bi bi-exclamation-triangle me-2"></i>
-                Ett fel uppstod vid sökning. Försök igen.
+                ${escapeHtml(error.message || 'Ett fel uppstod vid sökning. Försök igen.')}
             </div>
         `;
     } finally {
@@ -112,8 +115,11 @@ document.getElementById('searchForm').addEventListener('submit', async (e) => {
     }
 });
 
+let lastResults = [];
+
 function displayResults(products) {
     const container = document.getElementById('searchResults');
+    lastResults = products;
     
     if (products.length === 0) {
         container.innerHTML = `
@@ -125,29 +131,38 @@ function displayResults(products) {
         return;
     }
     
-    let html = `<p class="text-muted mb-3">${products.length} produkter hittades</p>`;
+    let html = `<p class="text-muted mb-3">${Number(products.length)} produkter hittades</p>`;
     
     products.forEach((product, index) => {
-        const prices = product.prices || {};
-        const priceList = Object.entries(prices)
-            .map(([store, price]) => `<span class="store-badge store-${store.toLowerCase()}">${store}: ${price} kr</span>`)
+        const prices = normalizePrices(product.prices);
+        const priceList = prices
+            .filter(p => p && p.price !== null && p.price !== undefined)
+            .map(p => {
+                const unit = p.unit_price ? ` <small class="opacity-75">(${escapeHtml(p.unit_price)} ${escapeHtml(p.unit_price_unit || '')})</small>` : '';
+                return `<span class="d-inline-flex align-items-center me-2 mb-1">
+                    <span class="store-badge ${escapeHtml(storeClass(p.store))}">${escapeHtml(p.store)}: ${escapeHtml(p.price)} kr${unit}</span>${priceBadgesHtml(p)}
+                </span>`;
+            })
             .join(' ');
+        const meta = [product.brand, product.weight].filter(Boolean).map(escapeHtml).join(' · ');
         
         html += `
-            <div class="card mb-3 product-card" data-index="${index}">
+            <div class="card mb-3 product-card" data-index="${Number(index)}">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <h5 class="card-title mb-1">${product.name || 'Okänd produkt'}</h5>
-                            <p class="text-muted small mb-2">
-                                ${product.weight || ''}
-                            </p>
-                            <div class="mb-2">
-                                ${priceList || '<span class="text-muted">Pris ej tillgängligt</span>'}
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div class="d-flex align-items-start gap-3">
+                            ${productImageHtml(product, 48)}
+                            <div>
+                                <h5 class="card-title mb-1">${product.name ? productNameHtml(product) : 'Okänd produkt'}</h5>
+                                <p class="text-muted small mb-2">${meta}</p>
+                                <div class="mb-2">
+                                    ${priceList || '<span class="text-muted">Pris ej tillgängligt</span>'}
+                                </div>
                             </div>
                         </div>
-                        <button class="btn btn-primary" onclick='addToList(${JSON.stringify(product).replace(/'/g, "\\'")})'>
-                            <i class="bi bi-cart-plus"></i>
+                        <button type="button" class="btn btn-primary add-to-list-btn" data-index="${Number(index)}"
+                                aria-label="Lägg till ${escapeHtml(product.name || 'produkt')} i inköpslista" title="Lägg till i inköpslista">
+                            <i class="bi bi-cart-plus" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -156,6 +171,13 @@ function displayResults(products) {
     });
     
     container.innerHTML = html;
+    container.querySelectorAll('.add-to-list-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const product = lastResults[Number(btn.dataset.index)];
+            if (product) addToList(product);
+        });
+    });
 }
 
 async function addToList(product) {
@@ -163,21 +185,29 @@ async function addToList(product) {
     document.getElementById('modalProductName').textContent = product.name;
     
     // Ladda inköpslistor
-    const response = await fetch('/api/shopping-lists');
-    const lists = await response.json();
-    
     const select = document.getElementById('selectList');
-    if (lists.length === 0) {
-        select.innerHTML = '<option value="">Ingen lista finns - skapa en först</option>';
-    } else {
-        select.innerHTML = lists.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
+    try {
+        const response = await fetch('/api/shopping-lists');
+        if (!response.ok) {
+            throw new Error(await readErrorMessage(response, 'Kunde inte hämta inköpslistor'));
+        }
+        const lists = await response.json();
+        
+        if (!Array.isArray(lists) || lists.length === 0) {
+            select.innerHTML = '<option value="">Ingen lista finns - skapa en först</option>';
+        } else {
+            select.innerHTML = lists.map(l => `<option value="${escapeHtml(Number(l.id))}">${escapeHtml(l.name)}</option>`).join('');
+        }
+    } catch (e) {
+        alert(e.message);
+        return;
     }
     
     new bootstrap.Modal(document.getElementById('addToListModal')).show();
 }
 
 async function confirmAddToList() {
-    const listId = document.getElementById('selectList').value;
+    const listId = Number(document.getElementById('selectList').value);
     const quantity = parseInt(document.getElementById('quantity').value);
     
     if (!listId || !currentProduct) return;
@@ -194,6 +224,8 @@ async function confirmAddToList() {
     if (response.ok) {
         bootstrap.Modal.getInstance(document.getElementById('addToListModal')).hide();
         alert('Produkten har lagts till i din inköpslista!');
+    } else {
+        alert('Kunde inte lägga till produkten: ' + await readErrorMessage(response, 'Okänt fel'));
     }
 }
 </script>

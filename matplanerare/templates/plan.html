@@ -307,8 +307,8 @@
                                     {% endif %}
                                 </div>
                                 <div>
-                                    <button class="btn btn-sm btn-outline-danger" onclick="deletePlan({{ plan.id }})">
-                                        <i class="bi bi-trash"></i>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deletePlan({{ plan.id|int }})" aria-label="Ta bort planen {{ plan.name }}" title="Ta bort">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
@@ -491,12 +491,18 @@ document.getElementById('planForm').addEventListener('submit', async (e) => {
     
     if (response.ok) {
         location.reload();
+    } else {
+        alert('Kunde inte spara planen: ' + await readErrorMessage(response, 'Okänt fel'));
     }
 });
 
 async function deletePlan(id) {
     if (confirm('Vill du ta bort denna plan?')) {
-        await fetch(`/api/plans/${id}`, { method: 'DELETE' });
+        const response = await fetch(`/api/plans/${Number(id)}`, { method: 'DELETE' });
+        if (!response.ok) {
+            alert('Kunde inte ta bort planen: ' + await readErrorMessage(response, 'Okänt fel'));
+            return;
+        }
         location.reload();
     }
 }

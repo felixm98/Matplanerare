@@ -1,0 +1,1854 @@
+{
+ "_comment": "Offline-katalog med uppskattade priser (feb 2026). Används när livepriser inte finns (ICA, Coop, Lidl, City Gross) eller när butikens API inte svarar.",
+ "images": {
+  "mjölk": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80",
+  "ägg": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=80",
+  "bröd": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80",
+  "ost": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&q=80",
+  "smör": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&q=80",
+  "kyckling": "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=400&q=80",
+  "lax": "https://images.unsplash.com/photo-1574781330855-d0db8cc6a79c?w=400&q=80",
+  "nötfärs": "https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&q=80",
+  "fläsk": "https://images.unsplash.com/photo-1602470521006-aaea8b2d6c93?w=400&q=80",
+  "ris": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+  "pasta": "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&q=80",
+  "tomat": "https://images.unsplash.com/photo-1546470427-227c7369a9b9?w=400&q=80",
+  "gurka": "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=400&q=80",
+  "sallad": "https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?w=400&q=80",
+  "morot": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&q=80",
+  "lök": "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=400&q=80",
+  "banan": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=80",
+  "äpple": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+  "apelsin": "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&q=80",
+  "havregryn": "https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=400&q=80",
+  "yoghurt": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80",
+  "kvarg": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80",
+  "grädde": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80",
+  "broccoli": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=400&q=80",
+  "paprika": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400&q=80",
+  "avokado": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=80",
+  "nötter": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400&q=80",
+  "tofu": "https://images.unsplash.com/photo-1628689469838-524a4a973b8e?w=400&q=80",
+  "linser": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=400&q=80",
+  "bönor": "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&q=80",
+  "torsk": "https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=400&q=80",
+  "räkor": "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&q=80",
+  "korv": "https://images.unsplash.com/photo-1612871689353-cef170d5e99e?w=400&q=80",
+  "köttbullar": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&q=80",
+  "quorn": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80",
+  "sojafärs": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80"
+ },
+ "products": [
+  {
+   "category": "mjölk",
+   "name": "Mellanmjölk 1,5%",
+   "brand": "Arla Ko",
+   "weight": "1.5l",
+   "prices": {
+    "ICA": 22.9,
+    "Coop": 23.9,
+    "Willys": 21.9
+   },
+   "nutrition": {
+    "calories": 46,
+    "protein": 3.5,
+    "carbs": 5,
+    "fat": 1.5,
+    "calcium": 120
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "mjölk"
+  },
+  {
+   "category": "mjölk",
+   "name": "Standardmjölk 3%",
+   "brand": "Arla Ko",
+   "weight": "1.5l",
+   "prices": {
+    "ICA": 24.9,
+    "Coop": 25.9,
+    "Willys": 23.9
+   },
+   "nutrition": {
+    "calories": 60,
+    "protein": 3.4,
+    "carbs": 4.8,
+    "fat": 3,
+    "calcium": 120
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "mjölk"
+  },
+  {
+   "category": "mjölk",
+   "name": "Havredryck Barista",
+   "brand": "Oatly",
+   "weight": "1l",
+   "prices": {
+    "ICA": 32.9,
+    "Coop": 34.9,
+    "Willys": 30.9
+   },
+   "nutrition": {
+    "calories": 59,
+    "protein": 1,
+    "carbs": 6.6,
+    "fat": 3
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "mjölk"
+  },
+  {
+   "category": "mjölk",
+   "name": "Laktosfri Mjölk 1,5%",
+   "brand": "Arla",
+   "weight": "1l",
+   "prices": {
+    "ICA": 27.9,
+    "Coop": 29.9,
+    "Willys": 25.9
+   },
+   "nutrition": {
+    "calories": 46,
+    "protein": 3.5,
+    "carbs": 5,
+    "fat": 1.5,
+    "calcium": 120
+   },
+   "allergens": [
+    "animal"
+   ],
+   "image_key": "mjölk"
+  },
+  {
+   "category": "mjölk",
+   "name": "Sojadryck",
+   "brand": "Alpro",
+   "weight": "1l",
+   "prices": {
+    "ICA": 29.9,
+    "Coop": 31.9,
+    "Willys": 27.9
+   },
+   "nutrition": {
+    "calories": 39,
+    "protein": 3,
+    "carbs": 2.5,
+    "fat": 1.8,
+    "calcium": 120
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "mjölk"
+  },
+  {
+   "category": "bröd",
+   "name": "Limpa Skivad",
+   "brand": "Skogaholm",
+   "weight": "775g",
+   "prices": {
+    "ICA": 32.9,
+    "Coop": 34.9,
+    "Willys": 30.9
+   },
+   "nutrition": {
+    "calories": 220,
+    "protein": 7,
+    "carbs": 42,
+    "fat": 2,
+    "fiber": 5
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "bröd"
+  },
+  {
+   "category": "bröd",
+   "name": "Korvbröd 8-pack",
+   "brand": "Pågen",
+   "weight": "336g",
+   "prices": {
+    "ICA": 28.9,
+    "Coop": 30.9,
+    "Willys": 26.9
+   },
+   "nutrition": {
+    "calories": 260,
+    "protein": 8,
+    "carbs": 48,
+    "fat": 3
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "bröd"
+  },
+  {
+   "category": "bröd",
+   "name": "Fullkornsbröd",
+   "brand": "Pågen",
+   "weight": "500g",
+   "prices": {
+    "ICA": 36.9,
+    "Coop": 38.9,
+    "Willys": 34.9
+   },
+   "nutrition": {
+    "calories": 230,
+    "protein": 9,
+    "carbs": 38,
+    "fat": 4,
+    "fiber": 8
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "bröd"
+  },
+  {
+   "category": "bröd",
+   "name": "Glutenfritt Bröd",
+   "brand": "Semper",
+   "weight": "400g",
+   "prices": {
+    "ICA": 52.9,
+    "Coop": 55.9,
+    "Willys": 49.9
+   },
+   "nutrition": {
+    "calories": 250,
+    "protein": 4,
+    "carbs": 45,
+    "fat": 5,
+    "fiber": 3
+   },
+   "allergens": [],
+   "image_key": "bröd"
+  },
+  {
+   "category": "ägg",
+   "name": "Ägg M/L 12-pack",
+   "brand": "Svenska Ägg",
+   "weight": "720g",
+   "prices": {
+    "ICA": 44.9,
+    "Coop": 47.9,
+    "Willys": 42.9
+   },
+   "nutrition": {
+    "calories": 143,
+    "protein": 13,
+    "carbs": 0.7,
+    "fat": 10,
+    "vitamin_d": 1.8
+   },
+   "allergens": [
+    "eggs",
+    "animal"
+   ],
+   "image_key": "ägg"
+  },
+  {
+   "category": "ägg",
+   "name": "Ägg EKO KRAV 12-pack",
+   "brand": "Änglamark",
+   "weight": "636g",
+   "prices": {
+    "ICA": 62.9,
+    "Coop": 59.9,
+    "Willys": 64.9
+   },
+   "nutrition": {
+    "calories": 143,
+    "protein": 13,
+    "carbs": 0.7,
+    "fat": 10
+   },
+   "allergens": [
+    "eggs",
+    "animal"
+   ],
+   "image_key": "ägg"
+  },
+  {
+   "category": "smör",
+   "name": "Bregott Normalsaltat 75%",
+   "brand": "Bregott",
+   "weight": "500g",
+   "prices": {
+    "ICA": 52.9,
+    "Coop": 55.9,
+    "Willys": 49.9
+   },
+   "nutrition": {
+    "calories": 533,
+    "protein": 0.5,
+    "carbs": 0.5,
+    "fat": 60
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "smör"
+  },
+  {
+   "category": "smör",
+   "name": "Smör Normalsaltat 82%",
+   "brand": "Svenskt Smör",
+   "weight": "500g",
+   "prices": {
+    "ICA": 72.9,
+    "Coop": 75.9,
+    "Willys": 69.9
+   },
+   "nutrition": {
+    "calories": 744,
+    "protein": 0.5,
+    "carbs": 0.5,
+    "fat": 82
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "smör"
+  },
+  {
+   "category": "smör",
+   "name": "Växtbaserat Smörgåsfett",
+   "brand": "Flora",
+   "weight": "400g",
+   "prices": {
+    "ICA": 39.9,
+    "Coop": 42.9,
+    "Willys": 37.9
+   },
+   "nutrition": {
+    "calories": 540,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 60
+   },
+   "allergens": [],
+   "image_key": "smör"
+  },
+  {
+   "category": "ost",
+   "name": "Hushållsost 26%",
+   "brand": "Arla",
+   "weight": "1.1kg",
+   "prices": {
+    "ICA": 109.0,
+    "Coop": 115.0,
+    "Willys": 105.0
+   },
+   "nutrition": {
+    "calories": 313,
+    "protein": 27,
+    "carbs": 0,
+    "fat": 26,
+    "calcium": 700
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "ost"
+  },
+  {
+   "category": "ost",
+   "name": "Prästost 31%",
+   "brand": "Arla",
+   "weight": "500g",
+   "prices": {
+    "ICA": 79.0,
+    "Coop": 85.0,
+    "Willys": 75.0
+   },
+   "nutrition": {
+    "calories": 370,
+    "protein": 26,
+    "carbs": 0,
+    "fat": 31,
+    "calcium": 800
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "ost"
+  },
+  {
+   "category": "ost",
+   "name": "Grevé 28%",
+   "brand": "Arla",
+   "weight": "450g",
+   "prices": {
+    "ICA": 69.0,
+    "Coop": 72.0,
+    "Willys": 65.0
+   },
+   "nutrition": {
+    "calories": 347,
+    "protein": 27,
+    "carbs": 0,
+    "fat": 28,
+    "calcium": 750
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "ost"
+  },
+  {
+   "category": "ost",
+   "name": "Växtbaserad Ost",
+   "brand": "Violife",
+   "weight": "200g",
+   "prices": {
+    "ICA": 49.9,
+    "Coop": 52.9,
+    "Willys": 47.9
+   },
+   "nutrition": {
+    "calories": 280,
+    "protein": 0,
+    "carbs": 7,
+    "fat": 24
+   },
+   "allergens": [],
+   "image_key": "ost"
+  },
+  {
+   "category": "kyckling",
+   "name": "Kycklingfilé",
+   "brand": "Kronfågel",
+   "weight": "900g",
+   "prices": {
+    "ICA": 119.0,
+    "Coop": 125.0,
+    "Willys": 115.0
+   },
+   "nutrition": {
+    "calories": 110,
+    "protein": 24,
+    "carbs": 0,
+    "fat": 1.5
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "kyckling"
+  },
+  {
+   "category": "kyckling",
+   "name": "Kycklinglårfilé",
+   "brand": "Kronfågel",
+   "weight": "700g",
+   "prices": {
+    "ICA": 95.0,
+    "Coop": 99.0,
+    "Willys": 89.0
+   },
+   "nutrition": {
+    "calories": 150,
+    "protein": 20,
+    "carbs": 0,
+    "fat": 8
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "kyckling"
+  },
+  {
+   "category": "kyckling",
+   "name": "Kycklingfärs 9%",
+   "brand": "Kronfågel",
+   "weight": "500g",
+   "prices": {
+    "ICA": 69.0,
+    "Coop": 72.0,
+    "Willys": 65.0
+   },
+   "nutrition": {
+    "calories": 130,
+    "protein": 19,
+    "carbs": 0,
+    "fat": 6
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "kyckling"
+  },
+  {
+   "category": "lax",
+   "name": "Laxfilé",
+   "brand": "Fiskeriet",
+   "weight": "400g",
+   "prices": {
+    "ICA": 99.0,
+    "Coop": 105.0,
+    "Willys": 95.0
+   },
+   "nutrition": {
+    "calories": 206,
+    "protein": 20,
+    "carbs": 0,
+    "fat": 14,
+    "vitamin_d": 10
+   },
+   "allergens": [
+    "fish",
+    "animal"
+   ],
+   "image_key": "lax"
+  },
+  {
+   "category": "lax",
+   "name": "Rökt Lax Skivad",
+   "brand": "Abba",
+   "weight": "200g",
+   "prices": {
+    "ICA": 75.0,
+    "Coop": 79.0,
+    "Willys": 72.0
+   },
+   "nutrition": {
+    "calories": 180,
+    "protein": 22,
+    "carbs": 0,
+    "fat": 10
+   },
+   "allergens": [
+    "fish",
+    "animal"
+   ],
+   "image_key": "lax"
+  },
+  {
+   "category": "nötfärs",
+   "name": "Nötfärs 12%",
+   "brand": "Scan",
+   "weight": "800g",
+   "prices": {
+    "ICA": 105.0,
+    "Coop": 109.0,
+    "Willys": 99.0
+   },
+   "nutrition": {
+    "calories": 180,
+    "protein": 19,
+    "carbs": 0,
+    "fat": 12,
+    "iron": 2.5
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "nötfärs"
+  },
+  {
+   "category": "nötfärs",
+   "name": "Nötfärs EKO KRAV 12%",
+   "brand": "Garant",
+   "weight": "500g",
+   "prices": {
+    "ICA": 85.0,
+    "Coop": 82.0,
+    "Willys": 89.0
+   },
+   "nutrition": {
+    "calories": 180,
+    "protein": 19,
+    "carbs": 0,
+    "fat": 12,
+    "iron": 2.5
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "nötfärs"
+  },
+  {
+   "category": "nötfärs",
+   "name": "Vegetarisk Färs",
+   "brand": "Hälsans Kök",
+   "weight": "400g",
+   "prices": {
+    "ICA": 47.9,
+    "Coop": 49.9,
+    "Willys": 45.9
+   },
+   "nutrition": {
+    "calories": 140,
+    "protein": 16,
+    "carbs": 8,
+    "fat": 5,
+    "fiber": 4
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "sojafärs"
+  },
+  {
+   "category": "ris",
+   "name": "Jasminris",
+   "brand": "Uncle Bens",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 39.9,
+    "Coop": 42.9,
+    "Willys": 36.9
+   },
+   "nutrition": {
+    "calories": 350,
+    "protein": 7,
+    "carbs": 78,
+    "fat": 0.5
+   },
+   "allergens": [],
+   "image_key": "ris"
+  },
+  {
+   "category": "ris",
+   "name": "Basmatiris",
+   "brand": "Gourmet",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 47.9,
+    "Coop": 49.9,
+    "Willys": 44.9
+   },
+   "nutrition": {
+    "calories": 340,
+    "protein": 8,
+    "carbs": 75,
+    "fat": 0.5
+   },
+   "allergens": [],
+   "image_key": "ris"
+  },
+  {
+   "category": "ris",
+   "name": "Fullkornsris",
+   "brand": "ICA",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 35.9,
+    "Coop": 38.9,
+    "Willys": 33.9
+   },
+   "nutrition": {
+    "calories": 350,
+    "protein": 7.5,
+    "carbs": 73,
+    "fat": 2.5,
+    "fiber": 3.5
+   },
+   "allergens": [],
+   "image_key": "ris"
+  },
+  {
+   "category": "pasta",
+   "name": "Spaghetti",
+   "brand": "Barilla",
+   "weight": "500g",
+   "prices": {
+    "ICA": 24.9,
+    "Coop": 26.9,
+    "Willys": 22.9
+   },
+   "nutrition": {
+    "calories": 350,
+    "protein": 12,
+    "carbs": 71,
+    "fat": 1.5
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "pasta"
+  },
+  {
+   "category": "pasta",
+   "name": "Penne Rigate",
+   "brand": "Barilla",
+   "weight": "500g",
+   "prices": {
+    "ICA": 24.9,
+    "Coop": 26.9,
+    "Willys": 22.9
+   },
+   "nutrition": {
+    "calories": 350,
+    "protein": 12,
+    "carbs": 71,
+    "fat": 1.5
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "pasta"
+  },
+  {
+   "category": "pasta",
+   "name": "Fusilli Fullkorn",
+   "brand": "ICA",
+   "weight": "500g",
+   "prices": {
+    "ICA": 19.9,
+    "Coop": 21.9,
+    "Willys": 17.9
+   },
+   "nutrition": {
+    "calories": 330,
+    "protein": 13,
+    "carbs": 62,
+    "fat": 2.5,
+    "fiber": 7
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "pasta"
+  },
+  {
+   "category": "pasta",
+   "name": "Glutenfri Pasta",
+   "brand": "Barilla",
+   "weight": "400g",
+   "prices": {
+    "ICA": 39.9,
+    "Coop": 42.9,
+    "Willys": 37.9
+   },
+   "nutrition": {
+    "calories": 350,
+    "protein": 8,
+    "carbs": 76,
+    "fat": 1.5
+   },
+   "allergens": [],
+   "image_key": "pasta"
+  },
+  {
+   "category": "potatis",
+   "name": "Potatis Fast",
+   "brand": "Smakriket",
+   "weight": "2kg",
+   "prices": {
+    "ICA": 35.9,
+    "Coop": 38.9,
+    "Willys": 32.9
+   },
+   "nutrition": {
+    "calories": 77,
+    "protein": 2,
+    "carbs": 17,
+    "fat": 0.1,
+    "vitamin_c": 20
+   },
+   "allergens": [],
+   "image_key": "potatis"
+  },
+  {
+   "category": "potatis",
+   "name": "Potatis Mjölig",
+   "brand": "ICA",
+   "weight": "2kg",
+   "prices": {
+    "ICA": 33.9,
+    "Coop": 36.9,
+    "Willys": 30.9
+   },
+   "nutrition": {
+    "calories": 77,
+    "protein": 2,
+    "carbs": 17,
+    "fat": 0.1
+   },
+   "allergens": [],
+   "image_key": "potatis"
+  },
+  {
+   "category": "tomat",
+   "name": "Tomater Kvist",
+   "brand": "Smakriket",
+   "weight": "500g",
+   "prices": {
+    "ICA": 32.9,
+    "Coop": 35.9,
+    "Willys": 29.9
+   },
+   "nutrition": {
+    "calories": 18,
+    "protein": 0.9,
+    "carbs": 3.9,
+    "fat": 0.2,
+    "vitamin_c": 14
+   },
+   "allergens": [],
+   "image_key": "tomat"
+  },
+  {
+   "category": "tomat",
+   "name": "Krossade Tomater",
+   "brand": "Mutti",
+   "weight": "400g",
+   "prices": {
+    "ICA": 19.9,
+    "Coop": 21.9,
+    "Willys": 17.9
+   },
+   "nutrition": {
+    "calories": 24,
+    "protein": 1.3,
+    "carbs": 4,
+    "fat": 0.1
+   },
+   "allergens": [],
+   "image_key": "tomat"
+  },
+  {
+   "category": "gurka",
+   "name": "Gurka",
+   "brand": "Klass 1",
+   "weight": "1st ca 400g",
+   "prices": {
+    "ICA": 18.9,
+    "Coop": 19.9,
+    "Willys": 16.9
+   },
+   "nutrition": {
+    "calories": 12,
+    "protein": 0.6,
+    "carbs": 1.8,
+    "fat": 0.1
+   },
+   "allergens": [],
+   "image_key": "gurka"
+  },
+  {
+   "category": "sallad",
+   "name": "Isbergssallad",
+   "brand": "Smakriket",
+   "weight": "1st",
+   "prices": {
+    "ICA": 19.9,
+    "Coop": 21.9,
+    "Willys": 17.9
+   },
+   "nutrition": {
+    "calories": 14,
+    "protein": 0.9,
+    "carbs": 2.2,
+    "fat": 0.1
+   },
+   "allergens": [],
+   "image_key": "sallad"
+  },
+  {
+   "category": "sallad",
+   "name": "Babyspenat",
+   "brand": "Smakriket",
+   "weight": "65g",
+   "prices": {
+    "ICA": 24.9,
+    "Coop": 26.9,
+    "Willys": 22.9
+   },
+   "nutrition": {
+    "calories": 23,
+    "protein": 2.9,
+    "carbs": 2.3,
+    "fat": 0.4,
+    "iron": 2.7
+   },
+   "allergens": [],
+   "image_key": "sallad"
+  },
+  {
+   "category": "morot",
+   "name": "Morötter",
+   "brand": "Svenska",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 18.9,
+    "Coop": 19.9,
+    "Willys": 16.9
+   },
+   "nutrition": {
+    "calories": 41,
+    "protein": 0.9,
+    "carbs": 9.6,
+    "fat": 0.2,
+    "vitamin_a": 835
+   },
+   "allergens": [],
+   "image_key": "morot"
+  },
+  {
+   "category": "lök",
+   "name": "Gul Lök",
+   "brand": "Smakriket",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 16.9,
+    "Coop": 18.9,
+    "Willys": 14.9
+   },
+   "nutrition": {
+    "calories": 40,
+    "protein": 1.1,
+    "carbs": 9.3,
+    "fat": 0.1
+   },
+   "allergens": [],
+   "image_key": "lök"
+  },
+  {
+   "category": "banan",
+   "name": "Bananer",
+   "brand": "Chiquita",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 29.9,
+    "Coop": 31.9,
+    "Willys": 27.9
+   },
+   "nutrition": {
+    "calories": 89,
+    "protein": 1.1,
+    "carbs": 23,
+    "fat": 0.3,
+    "potassium": 358
+   },
+   "allergens": [],
+   "image_key": "banan"
+  },
+  {
+   "category": "äpple",
+   "name": "Äpplen Royal Gala",
+   "brand": "Smakriket",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 35.9,
+    "Coop": 38.9,
+    "Willys": 33.9
+   },
+   "nutrition": {
+    "calories": 52,
+    "protein": 0.3,
+    "carbs": 14,
+    "fat": 0.2,
+    "fiber": 2.4
+   },
+   "allergens": [],
+   "image_key": "äpple"
+  },
+  {
+   "category": "apelsin",
+   "name": "Apelsiner",
+   "brand": "Sunkist",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 35.9,
+    "Coop": 38.9,
+    "Willys": 33.9
+   },
+   "nutrition": {
+    "calories": 47,
+    "protein": 0.9,
+    "carbs": 12,
+    "fat": 0.1,
+    "vitamin_c": 53
+   },
+   "allergens": [],
+   "image_key": "apelsin"
+  },
+  {
+   "category": "havregryn",
+   "name": "Havregryn",
+   "brand": "AXA",
+   "weight": "1.5kg",
+   "prices": {
+    "ICA": 34.9,
+    "Coop": 36.9,
+    "Willys": 32.9
+   },
+   "nutrition": {
+    "calories": 370,
+    "protein": 13,
+    "carbs": 60,
+    "fat": 7,
+    "fiber": 10
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "havregryn"
+  },
+  {
+   "category": "havregryn",
+   "name": "Glutenfria Havregryn",
+   "brand": "Semper",
+   "weight": "500g",
+   "prices": {
+    "ICA": 44.9,
+    "Coop": 47.9,
+    "Willys": 42.9
+   },
+   "nutrition": {
+    "calories": 370,
+    "protein": 13,
+    "carbs": 60,
+    "fat": 7,
+    "fiber": 10
+   },
+   "allergens": [],
+   "image_key": "havregryn"
+  },
+  {
+   "category": "yoghurt",
+   "name": "Naturell Yoghurt 3%",
+   "brand": "Arla",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 34.9,
+    "Coop": 36.9,
+    "Willys": 32.9
+   },
+   "nutrition": {
+    "calories": 63,
+    "protein": 4.5,
+    "carbs": 4.5,
+    "fat": 3,
+    "calcium": 150
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "yoghurt"
+  },
+  {
+   "category": "yoghurt",
+   "name": "Grekisk Yoghurt 10%",
+   "brand": "Lindahls",
+   "weight": "500g",
+   "prices": {
+    "ICA": 42.9,
+    "Coop": 45.9,
+    "Willys": 39.9
+   },
+   "nutrition": {
+    "calories": 132,
+    "protein": 5,
+    "carbs": 4,
+    "fat": 10
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "yoghurt"
+  },
+  {
+   "category": "yoghurt",
+   "name": "Laktosfri Yoghurt",
+   "brand": "Arla",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 39.9,
+    "Coop": 42.9,
+    "Willys": 37.9
+   },
+   "nutrition": {
+    "calories": 63,
+    "protein": 4.5,
+    "carbs": 4.5,
+    "fat": 3,
+    "calcium": 150
+   },
+   "allergens": [
+    "animal"
+   ],
+   "image_key": "yoghurt"
+  },
+  {
+   "category": "yoghurt",
+   "name": "Växtbaserad Yoghurt",
+   "brand": "Oatly",
+   "weight": "400g",
+   "prices": {
+    "ICA": 36.9,
+    "Coop": 39.9,
+    "Willys": 34.9
+   },
+   "nutrition": {
+    "calories": 60,
+    "protein": 1,
+    "carbs": 9,
+    "fat": 2
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "yoghurt"
+  },
+  {
+   "category": "kvarg",
+   "name": "Mild Kvarg Vanilj 0,2%",
+   "brand": "Arla",
+   "weight": "1kg",
+   "prices": {
+    "ICA": 44.9,
+    "Coop": 47.9,
+    "Willys": 42.9
+   },
+   "nutrition": {
+    "calories": 58,
+    "protein": 10,
+    "carbs": 4,
+    "fat": 0.2
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "kvarg"
+  },
+  {
+   "category": "kvarg",
+   "name": "Kvarg Naturell 0,2%",
+   "brand": "Arla",
+   "weight": "500g",
+   "prices": {
+    "ICA": 32.9,
+    "Coop": 34.9,
+    "Willys": 30.9
+   },
+   "nutrition": {
+    "calories": 63,
+    "protein": 11,
+    "carbs": 4,
+    "fat": 0.2
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "kvarg"
+  },
+  {
+   "category": "fläsk",
+   "name": "Fläskfilé",
+   "brand": "Scan",
+   "weight": "600g",
+   "prices": {
+    "ICA": 82.0,
+    "Coop": 85.0,
+    "Willys": 79.0
+   },
+   "nutrition": {
+    "calories": 109,
+    "protein": 22,
+    "carbs": 0,
+    "fat": 2
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "fläsk"
+  },
+  {
+   "category": "fläsk",
+   "name": "Bacon Skivad",
+   "brand": "Scan",
+   "weight": "140g",
+   "prices": {
+    "ICA": 37.9,
+    "Coop": 39.9,
+    "Willys": 35.9
+   },
+   "nutrition": {
+    "calories": 330,
+    "protein": 15,
+    "carbs": 1,
+    "fat": 30
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "fläsk"
+  },
+  {
+   "category": "fläsk",
+   "name": "Falukorv",
+   "brand": "Scan",
+   "weight": "800g",
+   "prices": {
+    "ICA": 42.0,
+    "Coop": 45.0,
+    "Willys": 39.0
+   },
+   "nutrition": {
+    "calories": 230,
+    "protein": 10,
+    "carbs": 6,
+    "fat": 19
+   },
+   "allergens": [
+    "meat",
+    "animal",
+    "gluten"
+   ],
+   "image_key": "korv"
+  },
+  {
+   "category": "grädde",
+   "name": "Vispgrädde 36%",
+   "brand": "Arla Köket",
+   "weight": "5dl",
+   "prices": {
+    "ICA": 32.9,
+    "Coop": 35.9,
+    "Willys": 30.9
+   },
+   "nutrition": {
+    "calories": 339,
+    "protein": 2.2,
+    "carbs": 2.7,
+    "fat": 36
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "grädde"
+  },
+  {
+   "category": "grädde",
+   "name": "Matlagningsgrädde 15%",
+   "brand": "Arla Köket",
+   "weight": "5dl",
+   "prices": {
+    "ICA": 25.9,
+    "Coop": 27.9,
+    "Willys": 23.9
+   },
+   "nutrition": {
+    "calories": 150,
+    "protein": 3,
+    "carbs": 4,
+    "fat": 15
+   },
+   "allergens": [
+    "lactose",
+    "animal"
+   ],
+   "image_key": "grädde"
+  },
+  {
+   "category": "grädde",
+   "name": "Växtbaserad Matlagningsgrädde",
+   "brand": "Oatly",
+   "weight": "2.5dl",
+   "prices": {
+    "ICA": 28.9,
+    "Coop": 30.9,
+    "Willys": 26.9
+   },
+   "nutrition": {
+    "calories": 120,
+    "protein": 0.5,
+    "carbs": 5,
+    "fat": 11
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "image_key": "grädde"
+  },
+  {
+   "category": "broccoli",
+   "name": "Broccoli",
+   "brand": "Svenska",
+   "weight": "500g",
+   "prices": {
+    "ICA": 28.9,
+    "Coop": 31.9,
+    "Willys": 26.9
+   },
+   "nutrition": {
+    "calories": 34,
+    "protein": 2.8,
+    "carbs": 7,
+    "fat": 0.4,
+    "vitamin_c": 89,
+    "fiber": 2.6
+   },
+   "allergens": [],
+   "image_key": "broccoli"
+  },
+  {
+   "category": "paprika",
+   "name": "Paprika Röd",
+   "brand": "Smakriket",
+   "weight": "2st",
+   "prices": {
+    "ICA": 28.9,
+    "Coop": 31.9,
+    "Willys": 26.9
+   },
+   "nutrition": {
+    "calories": 31,
+    "protein": 1,
+    "carbs": 6,
+    "fat": 0.3,
+    "vitamin_c": 128
+   },
+   "allergens": [],
+   "image_key": "paprika"
+  },
+  {
+   "category": "linser",
+   "name": "Röda Linser",
+   "brand": "Zeta",
+   "weight": "500g",
+   "prices": {
+    "ICA": 36.9,
+    "Coop": 39.9,
+    "Willys": 34.9
+   },
+   "nutrition": {
+    "calories": 340,
+    "protein": 25,
+    "carbs": 50,
+    "fat": 1,
+    "fiber": 15,
+    "iron": 7
+   },
+   "allergens": [],
+   "image_key": "linser"
+  },
+  {
+   "category": "bönor",
+   "name": "Kidneybönor",
+   "brand": "Zeta",
+   "weight": "410g",
+   "prices": {
+    "ICA": 19.9,
+    "Coop": 21.9,
+    "Willys": 17.9
+   },
+   "nutrition": {
+    "calories": 84,
+    "protein": 6,
+    "carbs": 12,
+    "fat": 0.5,
+    "fiber": 6
+   },
+   "allergens": [],
+   "image_key": "bönor"
+  },
+  {
+   "category": "bönor",
+   "name": "Svarta Bönor",
+   "brand": "Zeta",
+   "weight": "410g",
+   "prices": {
+    "ICA": 19.9,
+    "Coop": 21.9,
+    "Willys": 17.9
+   },
+   "nutrition": {
+    "calories": 91,
+    "protein": 6,
+    "carbs": 14,
+    "fat": 0.5,
+    "fiber": 7
+   },
+   "allergens": [],
+   "image_key": "bönor"
+  },
+  {
+   "category": "tofu",
+   "name": "Tofu Naturell EKO",
+   "brand": "YiPin",
+   "weight": "400g",
+   "prices": {
+    "ICA": 35.9,
+    "Coop": 33.9,
+    "Willys": 37.9
+   },
+   "nutrition": {
+    "calories": 120,
+    "protein": 12,
+    "carbs": 1,
+    "fat": 7,
+    "calcium": 350
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "tofu"
+  },
+  {
+   "category": "tofu",
+   "name": "Tofu Rökt",
+   "brand": "YiPin",
+   "weight": "250g",
+   "prices": {
+    "ICA": 32.9,
+    "Coop": 34.9,
+    "Willys": 30.9
+   },
+   "nutrition": {
+    "calories": 150,
+    "protein": 15,
+    "carbs": 2,
+    "fat": 9
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "tofu"
+  },
+  {
+   "category": "korv",
+   "name": "Grillkorv",
+   "brand": "Scan",
+   "weight": "600g",
+   "prices": {
+    "ICA": 45.0,
+    "Coop": 48.0,
+    "Willys": 42.0
+   },
+   "nutrition": {
+    "calories": 280,
+    "protein": 12,
+    "carbs": 4,
+    "fat": 24
+   },
+   "allergens": [
+    "meat",
+    "animal",
+    "gluten"
+   ],
+   "image_key": "korv"
+  },
+  {
+   "category": "korv",
+   "name": "Bratwurst",
+   "brand": "Scan",
+   "weight": "400g",
+   "prices": {
+    "ICA": 55.0,
+    "Coop": 59.0,
+    "Willys": 52.0
+   },
+   "nutrition": {
+    "calories": 300,
+    "protein": 13,
+    "carbs": 2,
+    "fat": 27
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "korv"
+  },
+  {
+   "category": "korv",
+   "name": "Chorizo",
+   "brand": "Estrella",
+   "weight": "250g",
+   "prices": {
+    "ICA": 52.0,
+    "Coop": 55.0,
+    "Willys": 49.0
+   },
+   "nutrition": {
+    "calories": 350,
+    "protein": 20,
+    "carbs": 2,
+    "fat": 30
+   },
+   "allergens": [
+    "meat",
+    "animal"
+   ],
+   "image_key": "korv"
+  },
+  {
+   "category": "korv",
+   "name": "Vegansk Korv",
+   "brand": "Hälsans Kök",
+   "weight": "300g",
+   "prices": {
+    "ICA": 49.9,
+    "Coop": 52.9,
+    "Willys": 47.9
+   },
+   "nutrition": {
+    "calories": 180,
+    "protein": 18,
+    "carbs": 6,
+    "fat": 10
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "korv"
+  },
+  {
+   "category": "köttbullar",
+   "name": "Köttbullar",
+   "brand": "Scan",
+   "weight": "600g",
+   "prices": {
+    "ICA": 69.0,
+    "Coop": 72.0,
+    "Willys": 65.0
+   },
+   "nutrition": {
+    "calories": 220,
+    "protein": 15,
+    "carbs": 8,
+    "fat": 14
+   },
+   "allergens": [
+    "meat",
+    "animal",
+    "gluten",
+    "eggs"
+   ],
+   "image_key": "köttbullar"
+  },
+  {
+   "category": "köttbullar",
+   "name": "Köttbullar EKO",
+   "brand": "Garant",
+   "weight": "400g",
+   "prices": {
+    "ICA": 62.0,
+    "Coop": 65.0,
+    "Willys": 59.0
+   },
+   "nutrition": {
+    "calories": 220,
+    "protein": 15,
+    "carbs": 8,
+    "fat": 14
+   },
+   "allergens": [
+    "meat",
+    "animal",
+    "gluten",
+    "eggs"
+   ],
+   "image_key": "köttbullar"
+  },
+  {
+   "category": "köttbullar",
+   "name": "Vegobullar",
+   "brand": "Hälsans Kök",
+   "weight": "300g",
+   "prices": {
+    "ICA": 45.9,
+    "Coop": 48.9,
+    "Willys": 43.9
+   },
+   "nutrition": {
+    "calories": 170,
+    "protein": 13,
+    "carbs": 12,
+    "fat": 8
+   },
+   "allergens": [
+    "soy",
+    "gluten"
+   ],
+   "image_key": "quorn"
+  },
+  {
+   "category": "quorn",
+   "name": "Quorn Färs",
+   "brand": "Quorn",
+   "weight": "300g",
+   "prices": {
+    "ICA": 49.9,
+    "Coop": 52.9,
+    "Willys": 47.9
+   },
+   "nutrition": {
+    "calories": 100,
+    "protein": 14,
+    "carbs": 3,
+    "fat": 3
+   },
+   "allergens": [
+    "eggs"
+   ],
+   "image_key": "quorn"
+  },
+  {
+   "category": "quorn",
+   "name": "Quorn Filébitar",
+   "brand": "Quorn",
+   "weight": "300g",
+   "prices": {
+    "ICA": 52.9,
+    "Coop": 55.9,
+    "Willys": 49.9
+   },
+   "nutrition": {
+    "calories": 110,
+    "protein": 15,
+    "carbs": 4,
+    "fat": 3
+   },
+   "allergens": [
+    "eggs"
+   ],
+   "image_key": "quorn"
+  },
+  {
+   "category": "quorn",
+   "name": "Quorn Bitar Vegan",
+   "brand": "Quorn",
+   "weight": "280g",
+   "prices": {
+    "ICA": 54.9,
+    "Coop": 57.9,
+    "Willys": 52.9
+   },
+   "nutrition": {
+    "calories": 105,
+    "protein": 14,
+    "carbs": 3,
+    "fat": 3
+   },
+   "allergens": [],
+   "image_key": "quorn"
+  },
+  {
+   "category": "sojafärs",
+   "name": "Sojafärs",
+   "brand": "Anamma",
+   "weight": "400g",
+   "prices": {
+    "ICA": 45.9,
+    "Coop": 48.9,
+    "Willys": 43.9
+   },
+   "nutrition": {
+    "calories": 130,
+    "protein": 17,
+    "carbs": 5,
+    "fat": 5
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "sojafärs"
+  },
+  {
+   "category": "sojafärs",
+   "name": "Pulled Soja",
+   "brand": "Oumph",
+   "weight": "280g",
+   "prices": {
+    "ICA": 49.9,
+    "Coop": 52.9,
+    "Willys": 47.9
+   },
+   "nutrition": {
+    "calories": 140,
+    "protein": 19,
+    "carbs": 4,
+    "fat": 5
+   },
+   "allergens": [
+    "soy"
+   ],
+   "image_key": "sojafärs"
+  },
+  {
+   "category": "torsk",
+   "name": "Torskfilé",
+   "brand": "Fiskeriet",
+   "weight": "400g",
+   "prices": {
+    "ICA": 85.0,
+    "Coop": 89.0,
+    "Willys": 82.0
+   },
+   "nutrition": {
+    "calories": 82,
+    "protein": 18,
+    "carbs": 0,
+    "fat": 0.7
+   },
+   "allergens": [
+    "fish",
+    "animal"
+   ],
+   "image_key": "torsk"
+  },
+  {
+   "category": "torsk",
+   "name": "Panerad Torskfilé",
+   "brand": "Findus",
+   "weight": "450g",
+   "prices": {
+    "ICA": 75.0,
+    "Coop": 79.0,
+    "Willys": 72.0
+   },
+   "nutrition": {
+    "calories": 180,
+    "protein": 14,
+    "carbs": 15,
+    "fat": 8
+   },
+   "allergens": [
+    "fish",
+    "animal",
+    "gluten"
+   ],
+   "image_key": "torsk"
+  },
+  {
+   "category": "räkor",
+   "name": "Räkor i Lake",
+   "brand": "Räkor & Sånt",
+   "weight": "200g",
+   "prices": {
+    "ICA": 55.0,
+    "Coop": 59.0,
+    "Willys": 52.0
+   },
+   "nutrition": {
+    "calories": 70,
+    "protein": 15,
+    "carbs": 0,
+    "fat": 1
+   },
+   "allergens": [
+    "fish",
+    "animal"
+   ],
+   "image_key": "räkor"
+  },
+  {
+   "category": "räkor",
+   "name": "Skaldjursmix",
+   "brand": "Findus",
+   "weight": "300g",
+   "prices": {
+    "ICA": 69.0,
+    "Coop": 72.0,
+    "Willys": 65.0
+   },
+   "nutrition": {
+    "calories": 80,
+    "protein": 16,
+    "carbs": 1,
+    "fat": 1.5
+   },
+   "allergens": [
+    "fish",
+    "animal"
+   ],
+   "image_key": "räkor"
+  },
+  {
+   "category": "avokado",
+   "name": "Avokado",
+   "brand": "Hass",
+   "weight": "2st",
+   "prices": {
+    "ICA": 35.9,
+    "Coop": 38.9,
+    "Willys": 33.9
+   },
+   "nutrition": {
+    "calories": 160,
+    "protein": 2,
+    "carbs": 9,
+    "fat": 15,
+    "fiber": 7
+   },
+   "allergens": [],
+   "image_key": "avokado"
+  },
+  {
+   "category": "nötter",
+   "name": "Mandlar",
+   "brand": "Exotic Snacks",
+   "weight": "200g",
+   "prices": {
+    "ICA": 49.9,
+    "Coop": 52.9,
+    "Willys": 47.9
+   },
+   "nutrition": {
+    "calories": 580,
+    "protein": 21,
+    "carbs": 9,
+    "fat": 50,
+    "fiber": 12
+   },
+   "allergens": [
+    "nuts"
+   ],
+   "image_key": "nötter"
+  },
+  {
+   "category": "nötter",
+   "name": "Valnötter",
+   "brand": "Exotic Snacks",
+   "weight": "150g",
+   "prices": {
+    "ICA": 45.9,
+    "Coop": 48.9,
+    "Willys": 43.9
+   },
+   "nutrition": {
+    "calories": 650,
+    "protein": 15,
+    "carbs": 14,
+    "fat": 65
+   },
+   "allergens": [
+    "nuts"
+   ],
+   "image_key": "nötter"
+  }
+ ]
+}
