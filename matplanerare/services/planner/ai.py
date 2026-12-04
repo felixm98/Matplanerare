@@ -54,7 +54,7 @@ För varje behov får du kandidater från butikens sökning (namn, storlek, pris
 Välj index för den kandidat som bäst motsvarar behovet:
 - samma livsmedel i rimlig form (t.ex. inte kycklingkorv när kycklingfilé efterfrågas, inte rismjölk när ris efterfrågas),
 - får INTE innehålla något som hushållet ska undvika (kontrollera allergentaggar och ingredienser),
-- ge bra valuta: lågt jämförpris och lämplig förpackningsstorlek för den mängd som behövs; kampanjer är ett plus,
+- ge bra valuta för den mängd som behövs: titta på kostnad_för_behovet_kr (pris × antal förpackningar), inte bara jämförpriset – en stor förpackning är dålig valuta om det mesta blir över; kampanjer är ett plus,
 - om prefer_cheaper är sant, prioritera lägsta jämförpris bland lämpliga varor.
 Svara -1 om ingen kandidat är lämplig. reason: max 10 ord på svenska."""
 

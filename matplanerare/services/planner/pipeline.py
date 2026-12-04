@@ -69,9 +69,14 @@ def _rule_choice(line: Line, allergies: list[str], cheap: bool) -> Offer | None:
         relevant = allowed  # katalogsökningen är redan grov – ta bästa träffen
     if not relevant:
         return None
-    if cheap:
-        return min(relevant[:4], key=lambda c: (c.price or 0) * _packs_for(c, line.need.total_grams))
-    return relevant[0]
+    # Billigaste sättet att täcka behovet bland de bästa träffarna: en 2 kg-ost är
+    # inget bra köp när receptet behöver 30 g. Utan prefer_cheaper vägs sökrankning in.
+    pool = relevant[:8] if cheap else relevant[:5]
+    return min(pool, key=lambda c: _line_cost(c, line.need.total_grams) * (1 if cheap else 1 + 0.05 * pool.index(c)))
+
+
+def _line_cost(offer: Offer, grams: float) -> float:
+    return (offer.price or 0) * _packs_for(offer, grams)
 
 
 def _parallel(fn, items, workers: int):
@@ -165,7 +170,14 @@ def generate(
                         "key": ln.need.key,
                         "behov": ln.need.display_name,
                         "gram_som_behövs": round(ln.need.total_grams),
-                        "kandidater": [c.summary_for_ai() for c in ln.candidates],
+                        "kandidater": [
+                            {
+                                **c.summary_for_ai(),
+                                "förpackningar_som_behövs": _packs_for(c, ln.need.total_grams),
+                                "kostnad_för_behovet_kr": round(_line_cost(c, ln.need.total_grams), 2),
+                            }
+                            for c in ln.candidates
+                        ],
                     }
                     for ln in lines
                     if ln.candidates
@@ -203,8 +215,8 @@ def generate(
             ]
             if not options or not line.chosen:
                 continue
-            cheapest = min(options, key=lambda c: (c.price or 0) * _packs_for(c, line.need.total_grams))
-            new_cost = (cheapest.price or 0) * _packs_for(cheapest, line.need.total_grams)
+            cheapest = min(options, key=lambda c: _line_cost(c, line.need.total_grams))
+            new_cost = _line_cost(cheapest, line.need.total_grams)
             if new_cost < line.cost:
                 total -= line.cost - new_cost
                 line.chosen, line.packs = cheapest, _packs_for(cheapest, line.need.total_grams)
